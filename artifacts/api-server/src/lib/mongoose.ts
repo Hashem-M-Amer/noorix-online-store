@@ -13,10 +13,11 @@ export async function connectMongoDB(): Promise<void> {
 
   try {
     await mongoose.connect(uri, {
+      serverSelectionTimeoutMS: 15000,
+      connectTimeoutMS: 15000,
+      socketTimeoutMS: 30000,
       tls: true,
-      tlsAllowInvalidCertificates: false,
-      serverSelectionTimeoutMS: 10000,
-      connectTimeoutMS: 10000,
+      tlsAllowInvalidCertificates: true,
     });
     isConnected = true;
     logger.info("Connected to MongoDB");
