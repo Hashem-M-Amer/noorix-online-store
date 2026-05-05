@@ -78,6 +78,49 @@ export const GetProductResponse = zod.object({
 });
 
 /**
+ * @summary Update a product (Admin only)
+ */
+export const UpdateProductParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateProductBody = zod.object({
+  name: zod.string().optional(),
+  description: zod.string().optional(),
+  price: zod.number().optional(),
+  stock: zod.number().optional(),
+  category: zod.enum(["Clothing", "Electronics", "Beauty", "Home"]).optional(),
+  images: zod.array(zod.string()).optional(),
+  specifications: zod.record(zod.string(), zod.unknown()).optional(),
+});
+
+export const UpdateProductResponse = zod.object({
+  product: zod.object({
+    _id: zod.string(),
+    name: zod.string(),
+    description: zod.string(),
+    price: zod.number(),
+    stock: zod.number(),
+    category: zod.enum(["Clothing", "Electronics", "Beauty", "Home"]),
+    images: zod.array(zod.string()),
+    specifications: zod.record(zod.string(), zod.unknown()).optional(),
+    createdAt: zod.coerce.date().optional(),
+    updatedAt: zod.coerce.date().optional(),
+  }),
+});
+
+/**
+ * @summary Delete a product (Admin only)
+ */
+export const DeleteProductParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeleteProductResponse = zod.object({
+  message: zod.string(),
+});
+
+/**
  * @summary Get product statistics summary
  */
 export const GetProductStatsResponse = zod.object({
@@ -106,7 +149,6 @@ export const RegisterBody = zod.object({
   name: zod.string(),
   email: zod.string(),
   password: zod.string(),
-  role: zod.enum(["admin", "customer"]).optional(),
 });
 
 /**
@@ -136,5 +178,56 @@ export const GetMeResponse = zod.object({
     name: zod.string(),
     email: zod.string(),
     role: zod.enum(["admin", "customer"]),
+  }),
+});
+
+/**
+ * @summary Get site settings
+ */
+export const GetSiteSettingsResponse = zod.object({
+  settings: zod.object({
+    _id: zod.string().optional(),
+    storeName: zod.string(),
+    aboutTitle: zod.string().optional(),
+    aboutContent: zod.string().optional(),
+    aboutMission: zod.string().optional(),
+    aboutValues: zod.string().optional(),
+    contactEmail: zod.string().optional(),
+    contactPhone: zod.string().optional(),
+    contactAddress: zod.string().optional(),
+    contactHours: zod.string().optional(),
+    contactWhatsapp: zod.string().optional(),
+  }),
+});
+
+/**
+ * @summary Update site settings (Admin only)
+ */
+export const UpdateSiteSettingsBody = zod.object({
+  storeName: zod.string().optional(),
+  aboutTitle: zod.string().optional(),
+  aboutContent: zod.string().optional(),
+  aboutMission: zod.string().optional(),
+  aboutValues: zod.string().optional(),
+  contactEmail: zod.string().optional(),
+  contactPhone: zod.string().optional(),
+  contactAddress: zod.string().optional(),
+  contactHours: zod.string().optional(),
+  contactWhatsapp: zod.string().optional(),
+});
+
+export const UpdateSiteSettingsResponse = zod.object({
+  settings: zod.object({
+    _id: zod.string().optional(),
+    storeName: zod.string(),
+    aboutTitle: zod.string().optional(),
+    aboutContent: zod.string().optional(),
+    aboutMission: zod.string().optional(),
+    aboutValues: zod.string().optional(),
+    contactEmail: zod.string().optional(),
+    contactPhone: zod.string().optional(),
+    contactAddress: zod.string().optional(),
+    contactHours: zod.string().optional(),
+    contactWhatsapp: zod.string().optional(),
   }),
 });

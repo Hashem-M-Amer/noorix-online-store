@@ -9,10 +9,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { useToast } from "@/hooks/use-toast";
 import { useLogin } from "@workspace/api-client-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const schema = z.object({
-  email: z.string().email("بريد إلكتروني غير صالح"),
-  password: z.string().min(6, "كلمة المرور يجب أن تكون 6 أحرف على الأقل"),
+  email: z.string().email(),
+  password: z.string().min(6),
 });
 
 type FormData = z.infer<typeof schema>;
@@ -21,6 +22,7 @@ export default function Login() {
   const { login } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
+  const { T } = useLanguage();
 
   const form = useForm<FormData>({
     resolver: zodResolver(schema),
@@ -31,11 +33,15 @@ export default function Login() {
     mutation: {
       onSuccess: (data) => {
         login(data.token);
-        toast({ title: "تم تسجيل الدخول بنجاح", description: `مرحباً ${data.user.name}` });
+        toast({ title: T.auth.loginBtn, description: `مرحباً ${data.user.name}` });
         setLocation("/");
       },
       onError: () => {
-        toast({ title: "خطأ في تسجيل الدخول", description: "البريد الإلكتروني أو كلمة المرور غير صحيحة", variant: "destructive" });
+        toast({
+          title: T.general.error,
+          description: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+          variant: "destructive",
+        });
       },
     },
   });
@@ -52,8 +58,8 @@ export default function Login() {
             <div className="w-14 h-14 rounded-2xl bg-primary mx-auto flex items-center justify-center mb-4">
               <ShoppingBag className="w-7 h-7 text-primary-foreground" />
             </div>
-            <h1 className="text-2xl font-bold text-foreground">تسجيل الدخول</h1>
-            <p className="text-muted-foreground mt-1 text-sm">أدخل بياناتك للدخول إلى حسابك</p>
+            <h1 className="text-2xl font-bold text-foreground">{T.auth.loginTitle}</h1>
+            <p className="text-muted-foreground mt-1 text-sm">{T.auth.loginSubtitle}</p>
           </div>
 
           <Form {...form}>
@@ -63,11 +69,11 @@ export default function Login() {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>البريد الإلكتروني</FormLabel>
+                    <FormLabel>{T.auth.email}</FormLabel>
                     <FormControl>
                       <Input
                         type="email"
-                        placeholder="example@email.com"
+                        placeholder={T.auth.emailPlaceholder}
                         data-testid="input-email"
                         {...field}
                       />
@@ -81,11 +87,11 @@ export default function Login() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>كلمة المرور</FormLabel>
+                    <FormLabel>{T.auth.password}</FormLabel>
                     <FormControl>
                       <Input
                         type="password"
-                        placeholder="••••••••"
+                        placeholder={T.auth.passwordPlaceholder}
                         data-testid="input-password"
                         {...field}
                       />
@@ -100,22 +106,22 @@ export default function Login() {
                 disabled={loginMutation.isPending}
                 data-testid="button-submit"
               >
-                {loginMutation.isPending ? "جاري التحقق..." : (
-                  <><LogIn className="w-4 h-4" /> تسجيل الدخول</>
+                {loginMutation.isPending ? T.auth.loginLoading : (
+                  <><LogIn className="w-4 h-4" /> {T.auth.loginBtn}</>
                 )}
               </Button>
             </form>
           </Form>
 
           <div className="mt-4 text-center text-sm text-muted-foreground">
-            ليس لديك حساب؟{" "}
+            {T.auth.noAccount}{" "}
             <Link href="/register" className="text-primary font-medium hover:underline">
-              إنشاء حساب جديد
+              {T.auth.createAccount}
             </Link>
           </div>
 
           <div className="mt-5 p-3 bg-muted/50 rounded-xl text-xs text-muted-foreground">
-            <p className="font-medium mb-1">حسابات تجريبية:</p>
+            <p className="font-medium mb-1">{T.auth.testAccounts}</p>
             <p>Admin: admin@store.com / admin123</p>
             <p>Customer: customer@store.com / customer123</p>
           </div>

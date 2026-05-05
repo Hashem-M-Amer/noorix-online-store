@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link, useSearch } from "wouter";
 import { Search, SlidersHorizontal, Package, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -8,18 +8,13 @@ import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetProducts, getGetProductsQueryKey } from "@workspace/api-client-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const CATEGORIES = ["Clothing", "Electronics", "Beauty", "Home"] as const;
-const CATEGORY_LABELS: Record<string, string> = {
-  Clothing: "ملابس",
-  Electronics: "إلكترونيات",
-  Beauty: "تجميل",
-  Home: "منزل",
-};
-
 type Category = typeof CATEGORIES[number];
 
 export default function Products() {
+  const { T } = useLanguage();
   const searchStr = useSearch();
   const params = new URLSearchParams(searchStr);
 
@@ -55,9 +50,9 @@ export default function Products() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-foreground">جميع المنتجات</h1>
+        <h1 className="text-3xl font-bold text-foreground">{T.products.title}</h1>
         <p className="text-muted-foreground mt-1">
-          {isLoading ? "جاري التحميل..." : `${data?.total ?? 0} منتج`}
+          {isLoading ? T.products.loading : `${data?.total ?? 0} ${T.products.count}`}
         </p>
       </div>
 
@@ -65,45 +60,45 @@ export default function Products() {
       <div className="bg-card border border-border rounded-2xl p-5 mb-8">
         <div className="flex items-center gap-2 mb-4">
           <SlidersHorizontal className="w-4 h-4 text-muted-foreground" />
-          <span className="text-sm font-medium text-foreground">تصفية النتائج</span>
+          <span className="text-sm font-medium text-foreground">{T.products.filterTitle}</span>
           {hasFilters && (
-            <Button variant="ghost" size="sm" onClick={clearFilters} className="mr-auto text-muted-foreground gap-1 h-7">
-              <X className="w-3.5 h-3.5" /> مسح الفلاتر
+            <Button variant="ghost" size="sm" onClick={clearFilters} className="ms-auto text-muted-foreground gap-1 h-7">
+              <X className="w-3.5 h-3.5" /> {T.products.clearFilters}
             </Button>
           )}
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="relative">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
+            <Search className="absolute start-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground pointer-events-none" />
             <Input
-              placeholder="ابحث عن منتج..."
+              placeholder={T.products.search}
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="pr-9"
+              className="ps-9"
               data-testid="input-search"
             />
           </div>
           <Select value={category} onValueChange={(v) => setCategory(v as Category | "all")}>
             <SelectTrigger data-testid="select-category">
-              <SelectValue placeholder="جميع الأقسام" />
+              <SelectValue placeholder={T.products.allCategories} />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">جميع الأقسام</SelectItem>
+              <SelectItem value="all">{T.products.allCategories}</SelectItem>
               {CATEGORIES.map((c) => (
-                <SelectItem key={c} value={c}>{CATEGORY_LABELS[c]}</SelectItem>
+                <SelectItem key={c} value={c}>{T.categories[c]}</SelectItem>
               ))}
             </SelectContent>
           </Select>
           <Input
             type="number"
-            placeholder="أقل سعر"
+            placeholder={T.products.minPrice}
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
             data-testid="input-min-price"
           />
           <Input
             type="number"
-            placeholder="أعلى سعر"
+            placeholder={T.products.maxPrice}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             data-testid="input-max-price"
@@ -122,7 +117,7 @@ export default function Products() {
           }`}
           data-testid="filter-all"
         >
-          الكل
+          {T.categories.all}
         </button>
         {CATEGORIES.map((c) => (
           <button
@@ -135,7 +130,7 @@ export default function Products() {
             }`}
             data-testid={`filter-${c.toLowerCase()}`}
           >
-            {CATEGORY_LABELS[c]}
+            {T.categories[c]}
           </button>
         ))}
       </div>
@@ -150,8 +145,8 @@ export default function Products() {
       ) : products.length === 0 ? (
         <div className="text-center py-20">
           <Package className="w-16 h-16 mx-auto mb-4 text-muted-foreground/30" />
-          <h3 className="text-lg font-semibold text-foreground mb-1">لا توجد منتجات</h3>
-          <p className="text-muted-foreground">جرب تغيير معايير البحث أو الفلتر</p>
+          <h3 className="text-lg font-semibold text-foreground mb-1">{T.products.noProducts}</h3>
+          <p className="text-muted-foreground">{T.products.noProductsDesc}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
@@ -170,12 +165,12 @@ export default function Products() {
                       <Package className="w-12 h-12 text-muted-foreground/30" />
                     </div>
                   )}
-                  <Badge className="absolute top-2 right-2 bg-primary/90 text-primary-foreground text-xs">
-                    {CATEGORY_LABELS[product.category] ?? product.category}
+                  <Badge className="absolute top-2 end-2 bg-primary/90 text-primary-foreground text-xs">
+                    {T.categories[product.category as keyof typeof T.categories] ?? product.category}
                   </Badge>
                   {product.stock <= 5 && product.stock > 0 && (
-                    <Badge variant="destructive" className="absolute top-2 left-2 text-xs">
-                      آخر {product.stock} قطع
+                    <Badge variant="destructive" className="absolute top-2 start-2 text-xs">
+                      {T.products.lastItems} {product.stock} {T.products.pieces}
                     </Badge>
                   )}
                 </div>
@@ -184,14 +179,14 @@ export default function Products() {
                   <p className="text-sm text-muted-foreground line-clamp-2 flex-1">{product.description}</p>
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-lg font-bold text-primary" data-testid={`text-price-${product._id}`}>
-                      {product.price} ر.س
+                      {product.price} {T.general.currency}
                     </span>
                     <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
                       product.stock === 0
                         ? "bg-destructive/10 text-destructive"
                         : "bg-primary/10 text-primary"
                     }`}>
-                      {product.stock === 0 ? "نفد" : "متاح"}
+                      {product.stock === 0 ? T.products.outOfStock : T.products.inStock}
                     </span>
                   </div>
                 </CardContent>

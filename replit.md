@@ -2,6 +2,7 @@
 
 ## Overview
 Full-stack Arabic e-commerce store with Node.js/Express/MongoDB backend and React/Vite frontend.
+Bilingual (Arabic RTL + English LTR), dark/light theme, fully responsive.
 
 ## Architecture
 
@@ -15,15 +16,23 @@ Full-stack Arabic e-commerce store with Node.js/Express/MongoDB backend and Reac
 ### Backend (`artifacts/api-server`)
 - **MongoDB** via Mongoose (Atlas SRV connection, auto-retry on failure)
 - **Auth**: JWT (`SESSION_SECRET` env var), bcryptjs password hashing
-- **Models**: `Product` (flexible specs), `User` (admin/customer roles)
-- **Routes**: `/api/products`, `/api/auth`, `/api/healthz`
+- **Models**: `Product`, `User` (admin/customer roles), `SiteSettings` (singleton)
+- **Routes**: `/api/products`, `/api/auth`, `/api/settings`, `/api/healthz`
 - **Middleware**: `requireAuth`, `requireAdmin`
+- **Product endpoints**: GET/POST /products, GET/PUT/DELETE /products/:id
+- **Settings endpoints**: GET/PUT /api/settings (admin-protected PUT)
 
 ### Frontend (`artifacts/shop-frontend`)
 - **RTL Arabic UI** with Tajawal+Outfit fonts, teal/green theme
-- **Pages**: Home, Products (filters), ProductDetail, Login, Register, Admin
+- **Bilingual**: AR/EN toggle (stored in `shop_lang` localStorage), sets `document.dir`
+- **Dark/Light theme**: toggle (stored in `shop_theme` localStorage), Tailwind `dark` class
+- **Pages**: Home, Products (search/filter), ProductDetail, Login, Register (no role), Admin, About, Contact, Settings
+- **Admin features**: Add Product tab + Manage Products tab (edit via Dialog, delete via AlertDialog)
+- **Settings page**: Admin-only, controls storeName, about/contact content shown on About & Contact pages
 - **Auth**: JWT stored in localStorage, `setAuthTokenGetter` from api-client
-- **Routing**: Wouter
+- **Routing**: Wouter — routes: /, /products, /products/:id, /login, /register, /admin, /about, /contact, /settings
+- **Contexts**: `LanguageContext` (T, lang, setLang, dir), `ThemeContext` (theme, toggleTheme)
+- **Auto-refresh**: `staleTime: 0` + `refetchOnMount: true` in QueryClient
 
 ## Environment Secrets
 - `MONGODB_URI` — MongoDB Atlas SRV connection string
@@ -35,17 +44,19 @@ Full-stack Arabic e-commerce store with Node.js/Express/MongoDB backend and Reac
 
 ## Key Commands
 ```bash
-# Run seed (rebuild first)
+# Run seed
 cd artifacts/api-server && node build-seed.mjs && node dist-seed/seed.mjs
 
-# Type check frontend
-cd artifacts/shop-frontend && pnpm tsc --noEmit
+# Type check
+pnpm run typecheck
 
 # Regenerate API client
 pnpm --filter @workspace/api-spec run codegen
 ```
 
 ## Notes
-- `lib/api-zod/src/index.ts` must only export from `./generated/api` (not `./generated/types`)
-- User pre-save hook uses `async function()` without `next` parameter (Mongoose 9 style)
+- `lib/api-zod/src/index.ts` must only export from `./generated/api`
+- User pre-save hook uses async without `next` parameter (Mongoose 9 style)
 - `build-seed.mjs` outputs to `dist-seed/` to avoid collision with main build
+- SiteSettings model uses singleton pattern (findOneAndUpdate + upsert)
+- `getGetCategoryCountsQueryKey` is exported from api-client-react for cache invalidation

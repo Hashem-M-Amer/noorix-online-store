@@ -1,20 +1,15 @@
 import { useParams, Link } from "wouter";
-import { ArrowRight, Package, Tag, Layers, AlertCircle } from "lucide-react";
+import { ArrowRight, Package, Layers, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useGetProduct, getGetProductQueryKey } from "@workspace/api-client-react";
-
-const CATEGORY_LABELS: Record<string, string> = {
-  Clothing: "ملابس",
-  Electronics: "إلكترونيات",
-  Beauty: "تجميل",
-  Home: "منزل",
-};
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function ProductDetail() {
   const params = useParams<{ id: string }>();
   const id = params.id ?? "";
+  const { T } = useLanguage();
 
   const { data, isLoading, isError } = useGetProduct(id, {
     query: { enabled: !!id, queryKey: getGetProductQueryKey(id) },
@@ -43,10 +38,10 @@ export default function ProductDetail() {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <AlertCircle className="w-16 h-16 mx-auto mb-4 text-destructive/40" />
-        <h2 className="text-xl font-semibold text-foreground mb-2">المنتج غير موجود</h2>
-        <p className="text-muted-foreground mb-6">لم نتمكن من العثور على هذا المنتج</p>
+        <h2 className="text-xl font-semibold text-foreground mb-2">{T.detail.notFound}</h2>
+        <p className="text-muted-foreground mb-6">{T.detail.notFoundDesc}</p>
         <Button asChild>
-          <Link href="/products">العودة للمنتجات</Link>
+          <Link href="/products">{T.detail.back}</Link>
         </Button>
       </div>
     );
@@ -58,7 +53,7 @@ export default function ProductDetail() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <Button variant="ghost" size="sm" asChild className="mb-6 gap-1.5 text-muted-foreground">
         <Link href="/products">
-          <ArrowRight className="w-4 h-4" /> العودة للمنتجات
+          <ArrowRight className="w-4 h-4" /> {T.detail.back}
         </Link>
       </Button>
 
@@ -82,12 +77,14 @@ export default function ProductDetail() {
         {/* Info */}
         <div className="flex flex-col gap-5">
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-2 flex-wrap">
               <Badge className="bg-primary/10 text-primary border-primary/20">
-                {CATEGORY_LABELS[product.category] ?? product.category}
+                {T.categories[product.category as keyof typeof T.categories] ?? product.category}
               </Badge>
               <Badge variant={product.stock === 0 ? "destructive" : "secondary"}>
-                {product.stock === 0 ? "نفد المخزون" : `${product.stock} قطعة متاحة`}
+                {product.stock === 0
+                  ? T.detail.outOfStock
+                  : `${product.stock} ${T.detail.inStock}`}
               </Badge>
             </div>
             <h1 className="text-3xl font-bold text-foreground" data-testid="text-product-name">
@@ -103,7 +100,7 @@ export default function ProductDetail() {
             <span className="text-4xl font-bold text-primary" data-testid="text-product-price">
               {product.price}
             </span>
-            <span className="text-xl text-muted-foreground">ر.س</span>
+            <span className="text-xl text-muted-foreground">{T.detail.currency}</span>
           </div>
 
           {/* Specs table */}
@@ -111,7 +108,7 @@ export default function ProductDetail() {
             <div>
               <div className="flex items-center gap-2 mb-3">
                 <Layers className="w-4 h-4 text-muted-foreground" />
-                <h3 className="font-semibold text-foreground">المواصفات</h3>
+                <h3 className="font-semibold text-foreground">{T.detail.specs}</h3>
               </div>
               <div className="bg-muted/50 rounded-xl overflow-hidden border border-border">
                 <table className="w-full text-sm">

@@ -43,6 +43,10 @@ export interface ProductResponse {
   product: Product;
 }
 
+export interface DeleteResponse {
+  message: string;
+}
+
 export type CreateProductBodyCategory =
   (typeof CreateProductBodyCategory)[keyof typeof CreateProductBodyCategory];
 
@@ -63,6 +67,28 @@ export interface CreateProductBody {
   category: CreateProductBodyCategory;
   images?: string[];
   specifications?: CreateProductBodySpecifications;
+}
+
+export type UpdateProductBodyCategory =
+  (typeof UpdateProductBodyCategory)[keyof typeof UpdateProductBodyCategory];
+
+export const UpdateProductBodyCategory = {
+  Clothing: "Clothing",
+  Electronics: "Electronics",
+  Beauty: "Beauty",
+  Home: "Home",
+} as const;
+
+export type UpdateProductBodySpecifications = { [key: string]: unknown };
+
+export interface UpdateProductBody {
+  name?: string;
+  description?: string;
+  price?: number;
+  stock?: number;
+  category?: UpdateProductBodyCategory;
+  images?: string[];
+  specifications?: UpdateProductBodySpecifications;
 }
 
 export interface ProductStats {
@@ -104,24 +130,46 @@ export interface AuthResponse {
   user: User;
 }
 
-export type RegisterBodyRole =
-  (typeof RegisterBodyRole)[keyof typeof RegisterBodyRole];
-
-export const RegisterBodyRole = {
-  admin: "admin",
-  customer: "customer",
-} as const;
-
 export interface RegisterBody {
   name: string;
   email: string;
   password: string;
-  role?: RegisterBodyRole;
 }
 
 export interface LoginBody {
   email: string;
   password: string;
+}
+
+export interface SiteSettings {
+  _id?: string;
+  storeName: string;
+  aboutTitle?: string;
+  aboutContent?: string;
+  aboutMission?: string;
+  aboutValues?: string;
+  contactEmail?: string;
+  contactPhone?: string;
+  contactAddress?: string;
+  contactHours?: string;
+  contactWhatsapp?: string;
+}
+
+export interface SiteSettingsResponse {
+  settings: SiteSettings;
+}
+
+export interface UpdateSiteSettingsBody {
+  storeName?: string;
+  aboutTitle?: string;
+  aboutContent?: string;
+  aboutMission?: string;
+  aboutValues?: string;
+  contactEmail?: string;
+  contactPhone?: string;
+  contactAddress?: string;
+  contactHours?: string;
+  contactWhatsapp?: string;
 }
 
 export type GetProductsParams = {

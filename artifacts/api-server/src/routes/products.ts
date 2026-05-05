@@ -3,6 +3,8 @@ import {
   getProducts,
   getProduct,
   createProduct,
+  updateProduct,
+  deleteProduct,
   getProductStats,
   getCategoryCounts,
 } from "../controllers/productController.js";
@@ -15,5 +17,7 @@ router.get("/category/counts", getCategoryCounts);
 router.get("/", getProducts);
 router.get("/:id", getProduct);
 router.post("/", requireAdmin, createProduct);
+router.put("/:id", requireAdmin, updateProduct);
+router.delete("/:id", requireAdmin, deleteProduct);
 
 export default router;

@@ -48,6 +48,38 @@ export async function createProduct(req: Request, res: Response): Promise<void> 
   }
 }
 
+export async function updateProduct(req: Request, res: Response): Promise<void> {
+  try {
+    const product = await Product.findByIdAndUpdate(
+      req.params["id"],
+      { $set: req.body },
+      { new: true, runValidators: true }
+    );
+    if (!product) {
+      res.status(404).json({ error: "Product not found" });
+      return;
+    }
+    res.json({ product });
+  } catch (err) {
+    req.log.error({ err }, "updateProduct error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
+
+export async function deleteProduct(req: Request, res: Response): Promise<void> {
+  try {
+    const product = await Product.findByIdAndDelete(req.params["id"]);
+    if (!product) {
+      res.status(404).json({ error: "Product not found" });
+      return;
+    }
+    res.json({ message: "Product deleted successfully" });
+  } catch (err) {
+    req.log.error({ err }, "deleteProduct error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
+
 export async function getProductStats(req: Request, res: Response): Promise<void> {
   try {
     const [stats] = await Product.aggregate([
