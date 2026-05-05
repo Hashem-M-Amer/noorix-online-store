@@ -228,7 +228,7 @@ export default function Admin() {
               {/* Specifications */}
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <FormLabel>المواصفات</FormLabel>
+                  <label className="text-sm font-medium text-foreground">المواصفات</label>
                   <Button
                     type="button"
                     variant="outline"
