@@ -1,27 +1,51 @@
-# Workspace
+# متجر إلكتروني - E-Commerce Store
 
 ## Overview
+Full-stack Arabic e-commerce store with Node.js/Express/MongoDB backend and React/Vite frontend.
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+## Architecture
 
-## Stack
+### Monorepo Structure (pnpm workspaces)
+- `artifacts/api-server` — Express 5 + Mongoose 9 backend
+- `artifacts/shop-frontend` — React + Vite + TailwindCSS frontend
+- `lib/api-spec` — OpenAPI 3.0 spec (contract-first)
+- `lib/api-client-react` — Generated React Query hooks (Orval)
+- `lib/api-zod` — Generated Zod schemas
 
-- **Monorepo tool**: pnpm workspaces
-- **Node.js version**: 24
-- **Package manager**: pnpm
-- **TypeScript version**: 5.9
-- **API framework**: Express 5
-- **Database**: PostgreSQL + Drizzle ORM
-- **Validation**: Zod (`zod/v4`), `drizzle-zod`
-- **API codegen**: Orval (from OpenAPI spec)
-- **Build**: esbuild (CJS bundle)
+### Backend (`artifacts/api-server`)
+- **MongoDB** via Mongoose (Atlas SRV connection, auto-retry on failure)
+- **Auth**: JWT (`SESSION_SECRET` env var), bcryptjs password hashing
+- **Models**: `Product` (flexible specs), `User` (admin/customer roles)
+- **Routes**: `/api/products`, `/api/auth`, `/api/healthz`
+- **Middleware**: `requireAuth`, `requireAdmin`
+
+### Frontend (`artifacts/shop-frontend`)
+- **RTL Arabic UI** with Tajawal+Outfit fonts, teal/green theme
+- **Pages**: Home, Products (filters), ProductDetail, Login, Register, Admin
+- **Auth**: JWT stored in localStorage, `setAuthTokenGetter` from api-client
+- **Routing**: Wouter
+
+## Environment Secrets
+- `MONGODB_URI` — MongoDB Atlas SRV connection string
+- `SESSION_SECRET` — JWT signing secret
+
+## Test Accounts
+- Admin: `admin@store.com` / `admin123`
+- Customer: `customer@store.com` / `customer123`
 
 ## Key Commands
+```bash
+# Run seed (rebuild first)
+cd artifacts/api-server && node build-seed.mjs && node dist-seed/seed.mjs
 
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- `pnpm --filter @workspace/api-server run dev` — run API server locally
+# Type check frontend
+cd artifacts/shop-frontend && pnpm tsc --noEmit
 
-See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+# Regenerate API client
+pnpm --filter @workspace/api-spec run codegen
+```
+
+## Notes
+- `lib/api-zod/src/index.ts` must only export from `./generated/api` (not `./generated/types`)
+- User pre-save hook uses `async function()` without `next` parameter (Mongoose 9 style)
+- `build-seed.mjs` outputs to `dist-seed/` to avoid collision with main build
