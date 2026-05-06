@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useParams, Link } from "wouter";
-import { ArrowRight, Package, Layers, AlertCircle, Star, MessageSquare } from "lucide-react";
+import { ArrowRight, Package, Layers, AlertCircle, Star, MessageSquare, ShoppingCart, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -15,6 +15,7 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useCart } from "@/contexts/CartContext";
 import StarRating from "@/components/StarRating";
 import PaymentMethods from "@/components/PaymentMethods";
 
@@ -25,6 +26,7 @@ export default function ProductDetail() {
   const { user } = useAuth();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const { addItem, isInCart } = useCart();
 
   const [myRating, setMyRating] = useState(0);
   const [myComment, setMyComment] = useState("");
@@ -142,6 +144,36 @@ export default function ProductDetail() {
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-bold text-primary">{product.price}</span>
             <span className="text-xl text-muted-foreground">{T.detail.currency}</span>
+          </div>
+
+          {/* Add to Cart */}
+          <div className="flex gap-3">
+            <Button
+              size="lg"
+              className="flex-1 gap-2 h-12 text-base"
+              disabled={product.stock === 0 || isInCart(product._id)}
+              onClick={() => {
+                addItem({
+                  _id: product._id,
+                  name: product.name,
+                  price: product.price,
+                  image: product.images?.[0],
+                  stock: product.stock,
+                });
+                toast({
+                  title: lang === "ar" ? "أُضيف للسلة ✓" : "Added to cart ✓",
+                  description: product.name,
+                });
+              }}
+            >
+              {isInCart(product._id) ? (
+                <><Check className="w-5 h-5" /> {lang === "ar" ? "في السلة" : "In Cart"}</>
+              ) : product.stock === 0 ? (
+                T.detail.outOfStock
+              ) : (
+                <><ShoppingCart className="w-5 h-5" /> {lang === "ar" ? "أضف للسلة" : "Add to Cart"}</>
+              )}
+            </Button>
           </div>
 
           {/* Specs */}

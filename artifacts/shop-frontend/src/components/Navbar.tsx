@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import {
-  ShoppingBag, User, LogOut, Shield, Moon, Sun, Globe, Menu, X, Settings,
+  ShoppingBag, User, LogOut, Shield, Moon, Sun, Globe, Menu, X, Settings, ShoppingCart,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { useCart } from "@/contexts/CartContext";
 import { useGetSiteSettings } from "@workspace/api-client-react";
 
 export default function Navbar() {
@@ -16,6 +17,7 @@ export default function Navbar() {
   const [location] = useLocation();
   const { T, lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
+  const { count } = useCart();
 
   const { data: settingsData } = useGetSiteSettings();
   const storeName = settingsData?.settings?.storeName ?? "متجرنا";
@@ -69,9 +71,7 @@ export default function Navbar() {
               <Link
                 href="/admin"
                 className={`text-sm font-medium flex items-center gap-1 transition-colors ${
-                  isActive("/admin")
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                  isActive("/admin") ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Shield className="w-3.5 h-3.5" />
@@ -82,9 +82,7 @@ export default function Navbar() {
               <Link
                 href="/settings"
                 className={`text-sm font-medium flex items-center gap-1 transition-colors ${
-                  isActive("/settings")
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
+                  isActive("/settings") ? "text-primary" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 <Settings className="w-3.5 h-3.5" />
@@ -117,6 +115,18 @@ export default function Navbar() {
             >
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </Button>
+
+            {/* Cart Button */}
+            <Link href="/cart">
+              <Button variant="ghost" size="icon" className="relative w-9 h-9 text-muted-foreground hover:text-foreground">
+                <ShoppingCart className="w-5 h-5" />
+                {count > 0 && (
+                  <span className="absolute -top-0.5 -end-0.5 w-4.5 h-4.5 min-w-[18px] min-h-[18px] rounded-full bg-primary text-primary-foreground text-[10px] font-bold flex items-center justify-center leading-none px-0.5">
+                    {count > 99 ? "99+" : count}
+                  </span>
+                )}
+              </Button>
+            </Link>
 
             {/* User section — desktop */}
             {user ? (
@@ -175,45 +185,42 @@ export default function Navbar() {
               href={link.href}
               onClick={() => setMobileOpen(false)}
               className={`block px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive(link.href)
-                  ? "bg-primary/10 text-primary"
-                  : "text-foreground hover:bg-muted"
+                isActive(link.href) ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"
               }`}
             >
               {link.label}
             </Link>
           ))}
+
+          {/* Cart mobile */}
+          <Link
+            href="/cart"
+            onClick={() => setMobileOpen(false)}
+            className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium text-foreground hover:bg-muted transition-colors"
+          >
+            <ShoppingCart className="w-4 h-4" />
+            {lang === "ar" ? "السلة" : "Cart"}
+            {count > 0 && (
+              <span className="ms-auto text-xs bg-primary text-primary-foreground px-1.5 py-0.5 rounded-full font-bold">
+                {count}
+              </span>
+            )}
+          </Link>
+
           {isAdmin && (
-            <Link
-              href="/admin"
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive("/admin")
-                  ? "bg-primary/10 text-primary"
-                  : "text-foreground hover:bg-muted"
-              }`}
-            >
+            <Link href="/admin" onClick={() => setMobileOpen(false)} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive("/admin") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"}`}>
               <Shield className="w-4 h-4" />
               {T.nav.admin}
             </Link>
           )}
           {isAdmin && (
-            <Link
-              href="/settings"
-              onClick={() => setMobileOpen(false)}
-              className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                isActive("/settings")
-                  ? "bg-primary/10 text-primary"
-                  : "text-foreground hover:bg-muted"
-              }`}
-            >
+            <Link href="/settings" onClick={() => setMobileOpen(false)} className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${isActive("/settings") ? "bg-primary/10 text-primary" : "text-foreground hover:bg-muted"}`}>
               <Settings className="w-4 h-4" />
               {T.nav.settings}
             </Link>
           )}
 
           <div className="border-t border-border pt-3 mt-3 space-y-1">
-            {/* Language toggle mobile */}
             <button
               onClick={() => { setLang(lang === "ar" ? "en" : "ar"); setMobileOpen(false); }}
               className="flex items-center gap-2 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-foreground hover:bg-muted transition-colors"
@@ -230,9 +237,7 @@ export default function Navbar() {
                   </div>
                   <span className="text-sm font-medium text-foreground">{user.name}</span>
                   {isAdmin && (
-                    <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">
-                      {T.general.adminBadge}
-                    </span>
+                    <span className="text-xs bg-primary/10 text-primary px-2 py-0.5 rounded-full">{T.general.adminBadge}</span>
                   )}
                 </div>
                 <button
