@@ -29,9 +29,19 @@ const schema = z.object({
 
 type FormData = z.infer<typeof schema>;
 
-const PAYMENT_OPTIONS = [
+interface PaymentOption {
+  id: "visa" | "mastercard" | "paypal";
+  label: string;
+  bg: string;
+  color: string;
+  symbol?: string;
+  font?: string;
+  circles?: boolean;
+}
+
+const PAYMENT_OPTIONS: PaymentOption[] = [
   {
-    id: "visa" as const,
+    id: "visa",
     label: "Visa",
     bg: "#1A1F71",
     color: "#fff",
@@ -39,14 +49,14 @@ const PAYMENT_OPTIONS = [
     font: "italic font-black tracking-wider",
   },
   {
-    id: "mastercard" as const,
+    id: "mastercard",
     label: "Mastercard",
     bg: "#252525",
     color: "#fff",
     circles: true,
   },
   {
-    id: "paypal" as const,
+    id: "paypal",
     label: "PayPal",
     bg: "#003087",
     color: "#fff",

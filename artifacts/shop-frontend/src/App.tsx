@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CartProvider } from "@/contexts/CartContext";
 import Navbar from "@/components/Navbar";
 import UserProfileBar from "@/components/UserProfileBar";
+import Footer from "@/components/Footer";
 import Home from "@/pages/Home";
 import Products from "@/pages/Products";
 import ProductDetail from "@/pages/ProductDetail";
@@ -42,6 +43,7 @@ function StoreLayout({ children }: { children: React.ReactNode }) {
       <Navbar />
       {user && <UserProfileBar />}
       <main className="flex-1">{children}</main>
+      <Footer />
     </div>
   );
 }

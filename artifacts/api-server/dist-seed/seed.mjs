@@ -69449,7 +69449,7 @@ var require_pino = __commonJS({
     function pinoBundlerAbsolutePath(p) {
       try {
         const path = __require("path");
-        const outputDir = "/home/runner/workspace/artifacts/api-server/dist-seed";
+        const outputDir = "E:\\Antigravity\\E-commerce-Backend (1)\\E-commerce-A\\artifacts\\api-server\\dist-seed";
         return path.resolve(outputDir, p.replace(/^\.\//, ""));
       } catch (e) {
         const f = new Function("p", "return new URL(p, import.meta.url).pathname");
@@ -69727,8 +69727,14 @@ function scheduleRetry() {
 var import_mongoose2 = __toESM(require_mongoose2(), 1);
 var ProductSchema = new import_mongoose2.Schema(
   {
-    name: { type: String, required: true, trim: true },
-    description: { type: String, required: true },
+    name: {
+      ar: { type: String, required: true, trim: true },
+      en: { type: String, required: true, trim: true }
+    },
+    description: {
+      ar: { type: String, required: true },
+      en: { type: String, required: true }
+    },
     price: { type: Number, required: true, min: 0 },
     stock: { type: Number, required: true, min: 0, default: 0 },
     category: {
@@ -69743,7 +69749,7 @@ var ProductSchema = new import_mongoose2.Schema(
 );
 ProductSchema.index({ category: 1 });
 ProductSchema.index({ price: 1 });
-ProductSchema.index({ name: "text", description: "text" });
+ProductSchema.index({ "name.ar": "text", "name.en": "text", "description.ar": "text", "description.en": "text" });
 var Product = import_mongoose2.default.model("Product", ProductSchema);
 var Product_default = Product;
 
@@ -71497,105 +71503,83 @@ var User_default = User;
 // src/seed.ts
 var products = [
   {
-    name: "\u0642\u0645\u064A\u0635 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0623\u0628\u064A\u0636",
-    description: "\u0642\u0645\u064A\u0635 \u0642\u0637\u0646\u064A \u0639\u0627\u0644\u064A \u0627\u0644\u062C\u0648\u062F\u0629 \u0628\u0642\u0635\u0629 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 \u0645\u0631\u064A\u062D\u0629\u060C \u0645\u0646\u0627\u0633\u0628 \u0644\u0644\u0645\u0646\u0627\u0633\u0628\u0627\u062A \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0648\u063A\u064A\u0631 \u0627\u0644\u0631\u0633\u0645\u064A\u0629",
+    name: { ar: "\u0642\u0645\u064A\u0635 \u0643\u0644\u0627\u0633\u064A\u0643\u064A \u0623\u0628\u064A\u0636", en: "Classic White Shirt" },
+    description: {
+      ar: "\u0642\u0645\u064A\u0635 \u0642\u0637\u0646\u064A \u0639\u0627\u0644\u064A \u0627\u0644\u062C\u0648\u062F\u0629 \u0628\u0642\u0635\u0629 \u0643\u0644\u0627\u0633\u064A\u0643\u064A\u0629 \u0645\u0631\u064A\u062D\u0629\u060C \u0645\u0646\u0627\u0633\u0628 \u0644\u0644\u0645\u0646\u0627\u0633\u0628\u0627\u062A \u0627\u0644\u0631\u0633\u0645\u064A\u0629 \u0648\u063A\u064A\u0631 \u0627\u0644\u0631\u0633\u0645\u064A\u0629",
+      en: "High-quality cotton shirt with a comfortable classic fit, suitable for formal and casual occasions"
+    },
     price: 149,
     stock: 50,
     category: "Clothing",
     images: ["https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500"],
-    specifications: { \u0627\u0644\u0645\u0642\u0627\u0633: "M, L, XL, XXL", \u0627\u0644\u0645\u0627\u062F\u0629: "100% \u0642\u0637\u0646", \u0627\u0644\u0644\u0648\u0646: "\u0623\u0628\u064A\u0636" }
+    specifications: { ar: { \u0627\u0644\u0645\u0642\u0627\u0633: "M, L, XL, XXL", \u0627\u0644\u0645\u0627\u062F\u0629: "100% \u0642\u0637\u0646", \u0627\u0644\u0644\u0648\u0646: "\u0623\u0628\u064A\u0636" }, en: { Size: "M, L, XL, XXL", Material: "100% Cotton", Color: "White" } }
   },
   {
-    name: "\u062C\u0627\u0643\u064A\u062A \u062C\u064A\u0646\u0632 \u0643\u0627\u062C\u0648\u0627\u0644",
-    description: "\u062C\u0627\u0643\u064A\u062A \u062C\u064A\u0646\u0632 \u0639\u0635\u0631\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0623\u0646\u064A\u0642\u060C \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0625\u0637\u0644\u0627\u0644\u0627\u062A \u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+    name: { ar: "\u062C\u0627\u0643\u064A\u062A \u062C\u064A\u0646\u0632 \u0643\u0627\u062C\u0648\u0627\u0644", en: "Casual Denim Jacket" },
+    description: {
+      ar: "\u062C\u0627\u0643\u064A\u062A \u062C\u064A\u0646\u0632 \u0639\u0635\u0631\u064A \u0628\u062A\u0635\u0645\u064A\u0645 \u0623\u0646\u064A\u0642\u060C \u0645\u062B\u0627\u0644\u064A \u0644\u0644\u0625\u0637\u0644\u0627\u0644\u0627\u062A \u0627\u0644\u064A\u0648\u0645\u064A\u0629",
+      en: "Modern denim jacket with an elegant design, perfect for daily looks"
+    },
     price: 299,
     stock: 30,
     category: "Clothing",
     images: ["https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=500"],
-    specifications: { \u0627\u0644\u0645\u0642\u0627\u0633: "S, M, L, XL", \u0627\u0644\u0645\u0627\u062F\u0629: "\u062F\u0646\u064A\u0645", \u0627\u0644\u0644\u0648\u0646: "\u0623\u0632\u0631\u0642 \u0641\u0627\u062A\u062D" }
+    specifications: { ar: { \u0627\u0644\u0645\u0642\u0627\u0633: "S, M, L, XL", \u0627\u0644\u0645\u0627\u062F\u0629: "\u062F\u0646\u064A\u0645", \u0627\u0644\u0644\u0648\u0646: "\u0623\u0632\u0631\u0642 \u0641\u0627\u062A\u062D" }, en: { Size: "S, M, L, XL", Material: "Denim", Color: "Light Blue" } }
   },
   {
-    name: "\u0633\u0645\u0627\u0639\u0627\u062A \u0644\u0627\u0633\u0644\u0643\u064A\u0629 Pro",
-    description: "\u0633\u0645\u0627\u0639\u0627\u062A \u0628\u0644\u0648\u062A\u0648\u062B \u0639\u0627\u0644\u064A\u0629 \u0627\u0644\u062C\u0648\u062F\u0629 \u0645\u0639 \u062E\u0627\u0635\u064A\u0629 \u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0636\u0648\u0636\u0627\u0621 \u0627\u0644\u0646\u0634\u0637\u0629 \u0648\u0628\u0637\u0627\u0631\u064A\u0629 \u062A\u062F\u0648\u0645 30 \u0633\u0627\u0639\u0629",
+    name: { ar: "\u0633\u0645\u0627\u0639\u0627\u062A \u0644\u0627\u0633\u0644\u0643\u064A\u0629 Pro", en: "Wireless Headphones Pro" },
+    description: {
+      ar: "\u0633\u0645\u0627\u0639\u0627\u062A \u0628\u0644\u0648\u062A\u0648\u062B \u0639\u0627\u0644\u064A\u0629 \u0627\u0644\u062C\u0648\u062F\u0629 \u0645\u0639 \u062E\u0627\u0635\u064A\u0629 \u0625\u0644\u063A\u0627\u0621 \u0627\u0644\u0636\u0648\u0636\u0627\u0621 \u0627\u0644\u0646\u0634\u0637\u0629 \u0648\u0628\u0637\u0627\u0631\u064A\u0629 \u062A\u062F\u0648\u0645 30 \u0633\u0627\u0639\u0629",
+      en: "High-quality Bluetooth headphones with active noise cancellation and a 30-hour battery life"
+    },
     price: 899,
     stock: 20,
     category: "Electronics",
     images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"],
-    specifications: { \u0627\u0644\u0628\u0644\u0648\u062A\u0648\u062B: "5.0", \u0639\u0645\u0631_\u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629: "30 \u0633\u0627\u0639\u0629", \u0645\u0642\u0627\u0648\u0645\u0629_\u0627\u0644\u0645\u0627\u0621: "IPX4", \u0627\u0644\u0648\u0632\u0646: "250 \u062C\u0631\u0627\u0645" }
+    specifications: { ar: { \u0627\u0644\u0628\u0644\u0648\u062A\u0648\u062B: "5.0", \u0639\u0645\u0631_\u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629: "30 \u0633\u0627\u0639\u0629", \u0627\u0644\u0648\u0632\u0646: "250 \u062C\u0631\u0627\u0645" }, en: { Bluetooth: "5.0", Battery_Life: "30 hours", Weight: "250g" } }
   },
   {
-    name: "\u0633\u0627\u0639\u0629 \u0630\u0643\u064A\u0629 Sport",
-    description: "\u0633\u0627\u0639\u0629 \u0630\u0643\u064A\u0629 \u0645\u062A\u0639\u062F\u062F\u0629 \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0644\u062A\u062A\u0628\u0639 \u0627\u0644\u0644\u064A\u0627\u0642\u0629 \u0627\u0644\u0628\u062F\u0646\u064A\u0629 \u0645\u0639 \u0634\u0627\u0634\u0629 AMOLED",
+    name: { ar: "\u0633\u0627\u0639\u0629 \u0630\u0643\u064A\u0629 Sport", en: "Smart Watch Sport" },
+    description: {
+      ar: "\u0633\u0627\u0639\u0629 \u0630\u0643\u064A\u0629 \u0645\u062A\u0639\u062F\u062F\u0629 \u0627\u0644\u0648\u0638\u0627\u0626\u0641 \u0644\u062A\u062A\u0628\u0639 \u0627\u0644\u0644\u064A\u0627\u0642\u0629 \u0627\u0644\u0628\u062F\u0646\u064A\u0629 \u0645\u0639 \u0634\u0627\u0634\u0629 AMOLED",
+      en: "Multi-functional smart watch for fitness tracking with an AMOLED screen"
+    },
     price: 1299,
     stock: 15,
     category: "Electronics",
     images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],
-    specifications: { \u0627\u0644\u0634\u0627\u0634\u0629: "AMOLED 1.4 \u0628\u0648\u0635\u0629", \u0645\u0642\u0627\u0648\u0645\u0629_\u0627\u0644\u0645\u0627\u0621: "5ATM", GPS: "\u0645\u062F\u0645\u062C", \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629: "7 \u0623\u064A\u0627\u0645" }
+    specifications: { ar: { \u0627\u0644\u0634\u0627\u0634\u0629: "AMOLED 1.4 \u0628\u0648\u0635\u0629", GPS: "\u0645\u062F\u0645\u062C", \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629: "7 \u0623\u064A\u0627\u0645" }, en: { Screen: "AMOLED 1.4 inch", GPS: "Built-in", Battery: "7 days" } }
   },
   {
-    name: "\u0627\u064A\u0641\u0648\u0646 15 Pro",
-    description: "\u0647\u0627\u062A\u0641 \u0622\u0628\u0644 \u0627\u0644\u0631\u0627\u0626\u062F \u0645\u0639 \u0634\u0631\u064A\u062D\u0629 A17 Pro \u0648\u0643\u0627\u0645\u064A\u0631\u0627 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629 \u0628\u062F\u0642\u0629 48 \u0645\u064A\u062C\u0627\u0628\u064A\u0643\u0633\u0644",
+    name: { ar: "\u0627\u064A\u0641\u0648\u0646 15 Pro", en: "iPhone 15 Pro" },
+    description: {
+      ar: "\u0647\u0627\u062A\u0641 \u0622\u0628\u0644 \u0627\u0644\u0631\u0627\u0626\u062F \u0645\u0639 \u0634\u0631\u064A\u062D\u0629 A17 Pro \u0648\u0643\u0627\u0645\u064A\u0631\u0627 \u0627\u062D\u062A\u0631\u0627\u0641\u064A\u0629 \u0628\u062F\u0642\u0629 48 \u0645\u064A\u062C\u0627\u0628\u064A\u0643\u0633\u0644",
+      en: "Apple's flagship phone with A17 Pro chip and a professional 48MP camera"
+    },
     price: 4999,
     stock: 10,
     category: "Electronics",
     images: ["https://images.unsplash.com/photo-1695048133142-1a20484bce71?w=500"],
-    specifications: { \u0627\u0644\u0645\u0639\u0627\u0644\u062C: "A17 Pro", \u0627\u0644\u0630\u0627\u0643\u0631\u0629: "256GB", \u0627\u0644\u0643\u0627\u0645\u064A\u0631\u0627: "48MP", \u0627\u0644\u0634\u0627\u0634\u0629: "6.1 \u0628\u0648\u0635\u0629 Super Retina XDR" }
+    specifications: { ar: { \u0627\u0644\u0645\u0639\u0627\u0644\u062C: "A17 Pro", \u0627\u0644\u0630\u0627\u0643\u0631\u0629: "256GB", \u0627\u0644\u0643\u0627\u0645\u064A\u0631\u0627: "48MP" }, en: { Processor: "A17 Pro", Memory: "256GB", Camera: "48MP" } }
   },
   {
-    name: "\u0643\u0631\u064A\u0645 \u0645\u0631\u0637\u0628 \u0644\u0644\u0648\u062C\u0647",
-    description: "\u0643\u0631\u064A\u0645 \u0645\u0631\u0637\u0628 \u0641\u0627\u062E\u0631 \u0628\u0645\u0633\u062A\u062E\u0644\u0635\u0627\u062A \u0637\u0628\u064A\u0639\u064A\u0629 \u064A\u0645\u0646\u062D \u0628\u0634\u0631\u062A\u0643 \u0646\u0639\u0648\u0645\u0629 \u0648\u0625\u0634\u0631\u0627\u0642\u0629 \u0637\u0648\u0627\u0644 \u0627\u0644\u064A\u0648\u0645",
+    name: { ar: "\u0643\u0631\u064A\u0645 \u0645\u0631\u0637\u0628 \u0644\u0644\u0648\u062C\u0647", en: "Moisturizing Face Cream" },
+    description: {
+      ar: "\u0643\u0631\u064A\u0645 \u0645\u0631\u0637\u0628 \u0641\u0627\u062E\u0631 \u0628\u0645\u0633\u062A\u062E\u0644\u0635\u0627\u062A \u0637\u0628\u064A\u0639\u064A\u0629 \u064A\u0645\u0646\u062D \u0628\u0634\u0631\u062A\u0643 \u0646\u0639\u0648\u0645\u0629 \u0648\u0625\u0634\u0631\u0627\u0642\u0629 \u0637\u0648\u0627\u0644 \u0627\u0644\u064A\u0648\u0645",
+      en: "Luxurious moisturizing cream with natural extracts that gives your skin softness and radiance all day"
+    },
     price: 189,
     stock: 60,
     category: "Beauty",
     images: ["https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500"],
-    specifications: { \u0627\u0644\u062D\u062C\u0645: "50 \u0645\u0644", \u0646\u0648\u0639_\u0627\u0644\u0628\u0634\u0631\u0629: "\u062C\u0645\u064A\u0639 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0628\u0634\u0631\u0629", \u0645\u0643\u0648\u0646\u0627\u062A_\u0631\u0626\u064A\u0633\u064A\u0629: "\u062D\u0645\u0636 \u0627\u0644\u0647\u064A\u0627\u0644\u0648\u0631\u0648\u0646\u064A\u0643\u060C \u0641\u064A\u062A\u0627\u0645\u064A\u0646 E" }
-  },
-  {
-    name: "\u0623\u062D\u0645\u0631 \u0634\u0641\u0627\u0647 \u0645\u0627\u0643\u064A\u0627\u062C \u0641\u0627\u062E\u0631",
-    description: "\u0623\u062D\u0645\u0631 \u0634\u0641\u0627\u0647 \u0628\u062A\u0631\u0643\u064A\u0628\u0629 \u0645\u0631\u0637\u0628\u0629 \u0648\u0623\u0644\u0648\u0627\u0646 \u0645\u0634\u0628\u0639\u0629 \u062A\u062F\u0648\u0645 \u0637\u0648\u0627\u0644 \u0627\u0644\u064A\u0648\u0645",
-    price: 129,
-    stock: 45,
-    category: "Beauty",
-    images: ["https://images.unsplash.com/photo-1586495777744-4e6232bf2178?w=500"],
-    specifications: { \u0627\u0644\u062B\u0628\u0627\u062A: "12 \u0633\u0627\u0639\u0629", \u0627\u0644\u062A\u0631\u0643\u064A\u0628\u0629: "\u0645\u0631\u0637\u0628\u0629 \u0648\u062E\u0641\u064A\u0641\u0629", \u0627\u0644\u0623\u0644\u0648\u0627\u0646_\u0627\u0644\u0645\u062A\u0627\u062D\u0629: "12 \u0644\u0648\u0646" }
-  },
-  {
-    name: "\u0645\u0643\u0646\u0633\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0630\u0643\u064A\u0629",
-    description: "\u0645\u0643\u0646\u0633\u0629 \u0643\u0647\u0631\u0628\u0627\u0626\u064A\u0629 \u0644\u0627\u0633\u0644\u0643\u064A\u0629 \u0628\u0642\u0648\u0629 \u0634\u0641\u0637 \u0639\u0627\u0644\u064A\u0629 \u0648\u0645\u0624\u0634\u0631 \u0630\u0643\u064A \u0644\u0644\u0628\u0637\u0627\u0631\u064A\u0629",
-    price: 799,
-    stock: 12,
-    category: "Home",
-    images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500"],
-    specifications: { \u0627\u0644\u0642\u0648\u0629: "25000 Pa", \u0627\u0644\u0628\u0637\u0627\u0631\u064A\u0629: "60 \u062F\u0642\u064A\u0642\u0629", \u0627\u0644\u0648\u0632\u0646: "1.5 \u0643\u062C\u0645", \u0627\u0644\u0641\u0644\u062A\u0631: "HEPA" }
-  },
-  {
-    name: "\u0645\u062C\u0645\u0648\u0639\u0629 \u0623\u0648\u0627\u0646\u064A \u0637\u0647\u064A",
-    description: "\u0637\u0642\u0645 \u0623\u0648\u0627\u0646\u064A \u0637\u0647\u064A \u0645\u0646 \u0627\u0644\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 \u0639\u0627\u0644\u064A \u0627\u0644\u062C\u0648\u062F\u0629 \u0645\u0643\u0648\u0646 \u0645\u0646 10 \u0642\u0637\u0639",
-    price: 599,
-    stock: 8,
-    category: "Home",
-    images: ["https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500"],
-    specifications: { \u0627\u0644\u0645\u0627\u062F\u0629: "\u0633\u062A\u0627\u0646\u0644\u0633 \u0633\u062A\u064A\u0644 18/10", \u0639\u062F\u062F_\u0627\u0644\u0642\u0637\u0639: "10", \u0645\u062A\u0648\u0627\u0641\u0642_\u0645\u0639: "\u062C\u0645\u064A\u0639 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0637\u0628\u0627\u062E\u0627\u062A" }
-  },
-  {
-    name: "\u0645\u0635\u0628\u0627\u062D LED \u0630\u0643\u064A",
-    description: "\u0645\u0635\u0628\u0627\u062D LED \u0642\u0627\u0628\u0644 \u0644\u0644\u062A\u062D\u0643\u0645 \u0628\u0627\u0644\u0623\u0644\u0648\u0627\u0646 \u0639\u0628\u0631 \u0627\u0644\u062A\u0637\u0628\u064A\u0642 \u0623\u0648 \u0627\u0644\u0635\u0648\u062A",
-    price: 89,
-    stock: 100,
-    category: "Home",
-    images: ["https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=500"],
-    specifications: { \u0627\u0644\u0642\u062F\u0631\u0629: "9 \u0648\u0627\u0637", \u0627\u0644\u0623\u0644\u0648\u0627\u0646: "16 \u0645\u0644\u064A\u0648\u0646 \u0644\u0648\u0646", \u0627\u0644\u062A\u0648\u0627\u0641\u0642: "Alexa, Google Home", \u0627\u0644\u0639\u0645\u0631_\u0627\u0644\u0627\u0641\u062A\u0631\u0627\u0636\u064A: "25000 \u0633\u0627\u0639\u0629" }
+    specifications: { ar: { \u0627\u0644\u062D\u062C\u0645: "50 \u0645\u0644", \u0646\u0648\u0639_\u0627\u0644\u0628\u0634\u0631\u0629: "\u062C\u0645\u064A\u0639 \u0623\u0646\u0648\u0627\u0639 \u0627\u0644\u0628\u0634\u0631\u0629" }, en: { Volume: "50ml", Skin_Type: "All skin types" } }
   }
 ];
 async function seed() {
   await connectMongoDB();
-  const productCount = await Product_default.countDocuments();
-  if (productCount === 0) {
-    await Product_default.insertMany(products);
-    logger.info(`Seeded ${products.length} products`);
-  } else {
-    logger.info("Products already seeded, skipping");
-  }
+  await Product_default.deleteMany({});
+  await Product_default.insertMany(products);
+  logger.info(`Seeded ${products.length} products`);
   const adminExists = await User_default.findOne({ email: "admin@store.com" });
   if (!adminExists) {
     await User_default.create({

@@ -72,3 +72,86 @@ export async function getMe(req: Request, res: Response): Promise<void> {
     res.status(401).json({ error: "Unauthorized" });
   }
 }
+
+export async function getAllUsers(req: Request, res: Response): Promise<void> {
+  try {
+    const users = await User.find().select("-password").sort({ createdAt: -1 });
+    res.json({ users });
+  } catch (err) {
+    req.log.error({ err }, "getAllUsers error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
+
+export async function updateUserRole(req: Request, res: Response): Promise<void> {
+  try {
+    const { id } = req.params;
+    const { role } = req.body;
+    if (!["admin", "customer"].includes(role)) {
+      res.status(400).json({ error: "Invalid role" });
+      return;
+    }
+    const user = await User.findByIdAndUpdate(id, { role }, { new: true }).select("-password");
+    if (!user) {
+      res.status(404).json({ error: "User not found" });
+      return;
+    }
+    res.json({ user });
+  } catch (err) {
+    req.log.error({ err }, "updateUserRole error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
+
+export async function deleteUser(req: Request, res: Response): Promise<void> {
+  try {
+    const { id } = req.params;
+    const user = await User.findByIdAndDelete(id);
+    if (!user) {
+      res.status(404).json({ error: "User not found" });
+      return;
+    }
+    res.json({ message: "User deleted successfully" });
+  } catch (err) {
+    req.log.error({ err }, "deleteUser error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+}
+
+export async function updateProfile(req: any, res: Response): Promise<void> {
+  try {
+    const userId = req.user?.id;
+    const { name, email, password } = req.body;
+    
+    const user = await User.findById(userId);
+    if (!user) {
+      res.status(404).json({ error: "User not found" });
+      return;
+    }
+
+    if (name) user.name = name;
+    if (email) {
+      const existing = await User.findOne({ email, _id: { $ne: userId } });
+      if (existing) {
+        res.status(400).json({ error: "Email already in use" });
+        return;
+      }
+      user.email = email;
+    }
+    if (password) user.password = password; // Mongoose middleware will hash this
+
+    await user.save();
+    
+    res.json({ 
+      user: { 
+        _id: String(user._id), 
+        name: user.name, 
+        email: user.email, 
+        role: user.role 
+      } 
+    });
+  } catch (err) {
+    req.log.error({ err }, "updateProfile error");
+    res.status(500).json({ error: "Internal server error" });
+  }
+}

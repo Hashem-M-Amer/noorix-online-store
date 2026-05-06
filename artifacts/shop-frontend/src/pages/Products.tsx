@@ -14,7 +14,7 @@ const CATEGORIES = ["Clothing", "Electronics", "Beauty", "Home"] as const;
 type Category = typeof CATEGORIES[number];
 
 export default function Products() {
-  const { T } = useLanguage();
+  const { T, lang } = useLanguage();
   const searchStr = useSearch();
   const params = new URLSearchParams(searchStr);
 
@@ -157,7 +157,7 @@ export default function Products() {
                   {product.images?.[0] ? (
                     <img
                       src={product.images[0]}
-                      alt={product.name}
+                      alt={(product.name as any)[lang]}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                   ) : (
@@ -175,8 +175,8 @@ export default function Products() {
                   )}
                 </div>
                 <CardContent className="p-4 flex flex-col gap-2">
-                  <h3 className="font-semibold text-foreground line-clamp-1">{product.name}</h3>
-                  <p className="text-sm text-muted-foreground line-clamp-2 flex-1">{product.description}</p>
+                  <h3 className="font-semibold text-foreground line-clamp-1">{(product.name as any)[lang]}</h3>
+                  <p className="text-sm text-muted-foreground line-clamp-2 flex-1">{(product.description as any)[lang]}</p>
                   <div className="flex items-center justify-between pt-1">
                     <span className="text-lg font-bold text-primary" data-testid={`text-price-${product._id}`}>
                       {product.price} {T.general.currency}

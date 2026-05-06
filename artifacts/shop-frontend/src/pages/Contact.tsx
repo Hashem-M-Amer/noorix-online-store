@@ -6,7 +6,7 @@ import { useGetSiteSettings } from "@workspace/api-client-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Contact() {
-  const { T } = useLanguage();
+  const { T, lang } = useLanguage();
   const { data, isLoading } = useGetSiteSettings();
   const s = data?.settings;
 
@@ -26,13 +26,13 @@ export default function Contact() {
     {
       icon: MapPin,
       label: T.contact.address,
-      value: s?.contactAddress || "الرياض، المملكة العربية السعودية",
+      value: (s?.contactAddress as any)?.[lang] || (lang === "ar" ? "الرياض، المملكة العربية السعودية" : "Riyadh, Saudi Arabia"),
       href: null,
     },
     {
       icon: Clock,
       label: T.contact.hours,
-      value: s?.contactHours || "الأحد - الخميس: 9ص - 6م",
+      value: (s?.contactHours as any)?.[lang] || (lang === "ar" ? "الأحد - الخميس: 9ص - 6م" : "Sun - Thu: 9am - 6pm"),
       href: null,
     },
   ];

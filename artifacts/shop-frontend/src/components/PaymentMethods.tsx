@@ -34,32 +34,34 @@ const PAYMENT_METHODS = [
 export default function PaymentMethods() {
   const { lang } = useLanguage();
   return (
-    <div className="rounded-2xl border border-border bg-card p-4">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-7 h-7 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+    <div className="rounded-2xl border border-border bg-card/50 p-5 shadow-sm">
+      <div className="flex items-center gap-2 mb-4">
+        <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center flex-shrink-0">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
         </div>
-        <span className="text-sm font-semibold text-foreground">
-          {lang === "ar" ? "طرق الدفع المتاحة" : "Payment Methods"}
+        <span className="text-sm font-black text-foreground uppercase tracking-wide">
+          {lang === "ar" ? "طرق الدفع المتاحة" : "Accepted Payments"}
         </span>
-        <Lock className="w-3.5 h-3.5 text-muted-foreground ms-auto" />
-        <span className="text-xs text-muted-foreground">
-          {lang === "ar" ? "دفع آمن" : "Secure Pay"}
-        </span>
+        <div className="ms-auto flex items-center gap-1 bg-emerald-500/10 px-2.5 py-1 rounded-full">
+          <Lock className="w-3 h-3 text-emerald-500" />
+          <span className="text-[10px] font-black text-emerald-600 uppercase tracking-widest">
+            {lang === "ar" ? "آمن" : "Secure"}
+          </span>
+        </div>
       </div>
-      <div className="flex gap-2">
+      <div className="flex gap-3 flex-wrap">
         {PAYMENT_METHODS.map((p) => (
           <div
             key={p.id}
             title={p.label}
-            className="flex items-center justify-center rounded-lg px-3 py-1.5 h-9 min-w-[64px] shadow-sm select-none"
+            className="flex items-center justify-center rounded-xl px-4 py-2 h-10 min-w-[72px] shadow-md select-none transition-transform hover:scale-105"
             style={{ backgroundColor: p.bg }}
           >
             {p.render()}
           </div>
         ))}
       </div>
-      <p className="text-xs text-muted-foreground mt-2.5">
+      <p className="text-[10px] text-muted-foreground mt-3 font-medium opacity-60 uppercase tracking-widest">
         {lang === "ar"
           ? "جميع المعاملات محمية بتشفير SSL 256-bit"
           : "All transactions protected by 256-bit SSL encryption"}

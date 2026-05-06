@@ -5,107 +5,85 @@ import User from "./models/User.js";
 
 const products = [
   {
-    name: "قميص كلاسيكي أبيض",
-    description: "قميص قطني عالي الجودة بقصة كلاسيكية مريحة، مناسب للمناسبات الرسمية وغير الرسمية",
+    name: { ar: "قميص كلاسيكي أبيض", en: "Classic White Shirt" },
+    description: { 
+      ar: "قميص قطني عالي الجودة بقصة كلاسيكية مريحة، مناسب للمناسبات الرسمية وغير الرسمية", 
+      en: "High-quality cotton shirt with a comfortable classic fit, suitable for formal and casual occasions" 
+    },
     price: 149,
     stock: 50,
     category: "Clothing",
     images: ["https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=500"],
-    specifications: { المقاس: "M, L, XL, XXL", المادة: "100% قطن", اللون: "أبيض" },
+    specifications: { ar: { المقاس: "M, L, XL, XXL", المادة: "100% قطن", اللون: "أبيض" }, en: { Size: "M, L, XL, XXL", Material: "100% Cotton", Color: "White" } },
   },
   {
-    name: "جاكيت جينز كاجوال",
-    description: "جاكيت جينز عصري بتصميم أنيق، مثالي للإطلالات اليومية",
+    name: { ar: "جاكيت جينز كاجوال", en: "Casual Denim Jacket" },
+    description: { 
+      ar: "جاكيت جينز عصري بتصميم أنيق، مثالي للإطلالات اليومية", 
+      en: "Modern denim jacket with an elegant design, perfect for daily looks" 
+    },
     price: 299,
     stock: 30,
     category: "Clothing",
     images: ["https://images.unsplash.com/photo-1611312449408-fcece27cdbb7?w=500"],
-    specifications: { المقاس: "S, M, L, XL", المادة: "دنيم", اللون: "أزرق فاتح" },
+    specifications: { ar: { المقاس: "S, M, L, XL", المادة: "دنيم", اللون: "أزرق فاتح" }, en: { Size: "S, M, L, XL", Material: "Denim", Color: "Light Blue" } },
   },
   {
-    name: "سماعات لاسلكية Pro",
-    description: "سماعات بلوتوث عالية الجودة مع خاصية إلغاء الضوضاء النشطة وبطارية تدوم 30 ساعة",
+    name: { ar: "سماعات لاسلكية Pro", en: "Wireless Headphones Pro" },
+    description: { 
+      ar: "سماعات بلوتوث عالية الجودة مع خاصية إلغاء الضوضاء النشطة وبطارية تدوم 30 ساعة", 
+      en: "High-quality Bluetooth headphones with active noise cancellation and a 30-hour battery life" 
+    },
     price: 899,
     stock: 20,
     category: "Electronics",
     images: ["https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"],
-    specifications: { البلوتوث: "5.0", عمر_البطارية: "30 ساعة", مقاومة_الماء: "IPX4", الوزن: "250 جرام" },
+    specifications: { ar: { البلوتوث: "5.0", عمر_البطارية: "30 ساعة", الوزن: "250 جرام" }, en: { Bluetooth: "5.0", Battery_Life: "30 hours", Weight: "250g" } },
   },
   {
-    name: "ساعة ذكية Sport",
-    description: "ساعة ذكية متعددة الوظائف لتتبع اللياقة البدنية مع شاشة AMOLED",
+    name: { ar: "ساعة ذكية Sport", en: "Smart Watch Sport" },
+    description: { 
+      ar: "ساعة ذكية متعددة الوظائف لتتبع اللياقة البدنية مع شاشة AMOLED", 
+      en: "Multi-functional smart watch for fitness tracking with an AMOLED screen" 
+    },
     price: 1299,
     stock: 15,
     category: "Electronics",
     images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"],
-    specifications: { الشاشة: "AMOLED 1.4 بوصة", مقاومة_الماء: "5ATM", GPS: "مدمج", البطارية: "7 أيام" },
+    specifications: { ar: { الشاشة: "AMOLED 1.4 بوصة", GPS: "مدمج", البطارية: "7 أيام" }, en: { Screen: "AMOLED 1.4 inch", GPS: "Built-in", Battery: "7 days" } },
   },
   {
-    name: "ايفون 15 Pro",
-    description: "هاتف آبل الرائد مع شريحة A17 Pro وكاميرا احترافية بدقة 48 ميجابيكسل",
+    name: { ar: "ايفون 15 Pro", en: "iPhone 15 Pro" },
+    description: { 
+      ar: "هاتف آبل الرائد مع شريحة A17 Pro وكاميرا احترافية بدقة 48 ميجابيكسل", 
+      en: "Apple's flagship phone with A17 Pro chip and a professional 48MP camera" 
+    },
     price: 4999,
     stock: 10,
     category: "Electronics",
     images: ["https://images.unsplash.com/photo-1695048133142-1a20484bce71?w=500"],
-    specifications: { المعالج: "A17 Pro", الذاكرة: "256GB", الكاميرا: "48MP", الشاشة: "6.1 بوصة Super Retina XDR" },
+    specifications: { ar: { المعالج: "A17 Pro", الذاكرة: "256GB", الكاميرا: "48MP" }, en: { Processor: "A17 Pro", Memory: "256GB", Camera: "48MP" } },
   },
   {
-    name: "كريم مرطب للوجه",
-    description: "كريم مرطب فاخر بمستخلصات طبيعية يمنح بشرتك نعومة وإشراقة طوال اليوم",
+    name: { ar: "كريم مرطب للوجه", en: "Moisturizing Face Cream" },
+    description: { 
+      ar: "كريم مرطب فاخر بمستخلصات طبيعية يمنح بشرتك نعومة وإشراقة طوال اليوم", 
+      en: "Luxurious moisturizing cream with natural extracts that gives your skin softness and radiance all day" 
+    },
     price: 189,
     stock: 60,
     category: "Beauty",
     images: ["https://images.unsplash.com/photo-1556228578-8c89e6adf883?w=500"],
-    specifications: { الحجم: "50 مل", نوع_البشرة: "جميع أنواع البشرة", مكونات_رئيسية: "حمض الهيالورونيك، فيتامين E" },
-  },
-  {
-    name: "أحمر شفاه ماكياج فاخر",
-    description: "أحمر شفاه بتركيبة مرطبة وألوان مشبعة تدوم طوال اليوم",
-    price: 129,
-    stock: 45,
-    category: "Beauty",
-    images: ["https://images.unsplash.com/photo-1586495777744-4e6232bf2178?w=500"],
-    specifications: { الثبات: "12 ساعة", التركيبة: "مرطبة وخفيفة", الألوان_المتاحة: "12 لون" },
-  },
-  {
-    name: "مكنسة كهربائية ذكية",
-    description: "مكنسة كهربائية لاسلكية بقوة شفط عالية ومؤشر ذكي للبطارية",
-    price: 799,
-    stock: 12,
-    category: "Home",
-    images: ["https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500"],
-    specifications: { القوة: "25000 Pa", البطارية: "60 دقيقة", الوزن: "1.5 كجم", الفلتر: "HEPA" },
-  },
-  {
-    name: "مجموعة أواني طهي",
-    description: "طقم أواني طهي من الستانلس ستيل عالي الجودة مكون من 10 قطع",
-    price: 599,
-    stock: 8,
-    category: "Home",
-    images: ["https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500"],
-    specifications: { المادة: "ستانلس ستيل 18/10", عدد_القطع: "10", متوافق_مع: "جميع أنواع الطباخات" },
-  },
-  {
-    name: "مصباح LED ذكي",
-    description: "مصباح LED قابل للتحكم بالألوان عبر التطبيق أو الصوت",
-    price: 89,
-    stock: 100,
-    category: "Home",
-    images: ["https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=500"],
-    specifications: { القدرة: "9 واط", الألوان: "16 مليون لون", التوافق: "Alexa, Google Home", العمر_الافتراضي: "25000 ساعة" },
+    specifications: { ar: { الحجم: "50 مل", نوع_البشرة: "جميع أنواع البشرة" }, en: { Volume: "50ml", Skin_Type: "All skin types" } },
   },
 ];
 
 async function seed() {
   await connectMongoDB();
 
-  const productCount = await Product.countDocuments();
-  if (productCount === 0) {
-    await Product.insertMany(products);
-    logger.info(`Seeded ${products.length} products`);
-  } else {
-    logger.info("Products already seeded, skipping");
-  }
+  await Product.deleteMany({});
+  await Product.insertMany(products);
+  logger.info(`Seeded ${products.length} products`);
 
   const adminExists = await User.findOne({ email: "admin@store.com" });
   if (!adminExists) {

@@ -16,6 +16,7 @@ export async function getSiteSettings(req: Request, res: Response): Promise<void
 
 export async function updateSiteSettings(req: Request, res: Response): Promise<void> {
   try {
+    console.log("Updating settings with body:", req.body);
     const settings = await SiteSettings.findOneAndUpdate(
       {},
       { $set: req.body },

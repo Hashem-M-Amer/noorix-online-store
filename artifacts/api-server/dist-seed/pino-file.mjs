@@ -4117,7 +4117,7 @@ var require_pino = __commonJS({
     function pinoBundlerAbsolutePath(p) {
       try {
         const path = __require("path");
-        const outputDir = "/home/runner/workspace/artifacts/api-server/dist-seed";
+        const outputDir = "E:\\Antigravity\\E-commerce-Backend (1)\\E-commerce-A\\artifacts\\api-server\\dist-seed";
         return path.resolve(outputDir, p.replace(/^\.\//, ""));
       } catch (e) {
         const f = new Function("p", "return new URL(p, import.meta.url).pathname");

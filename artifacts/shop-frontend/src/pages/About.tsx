@@ -7,7 +7,7 @@ import { useGetSiteSettings } from "@workspace/api-client-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function About() {
-  const { T } = useLanguage();
+  const { T, lang } = useLanguage();
   const { data, isLoading } = useGetSiteSettings();
   const s = data?.settings;
 
@@ -31,10 +31,10 @@ export default function About() {
             <Heart className="w-8 h-8 text-primary" />
           </div>
           <h1 className="text-4xl font-bold text-foreground mb-4">
-            {s?.aboutTitle || T.about.title}
+            {(s?.aboutTitle as any)?.[lang] || T.about.title}
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            {s?.aboutContent || "نحن متجر إلكتروني متخصص في تقديم أفضل المنتجات بأسعار تنافسية وجودة عالية."}
+            {(s?.aboutContent as any)?.[lang] || (lang === "ar" ? "نحن متجر إلكتروني متخصص في تقديم أفضل المنتجات بأسعار تنافسية وجودة عالية." : "We are an online store specialized in providing the best products at competitive prices and high quality.")}
           </p>
         </div>
       </section>
@@ -49,7 +49,7 @@ export default function About() {
               </div>
               <h2 className="text-xl font-bold text-foreground mb-3">{T.about.mission}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                {s?.aboutMission || "توفير تجربة تسوق مريحة وآمنة لجميع عملائنا مع ضمان الجودة في كل منتج."}
+                {(s?.aboutMission as any)?.[lang] || (lang === "ar" ? "توفير تجربة تسوق مريحة وآمنة لجميع عملائنا مع ضمان الجودة في كل منتج." : "Providing a convenient and secure shopping experience for all our customers with guaranteed quality in every product.")}
               </p>
             </CardContent>
           </Card>
@@ -61,7 +61,7 @@ export default function About() {
               </div>
               <h2 className="text-xl font-bold text-foreground mb-3">{T.about.values}</h2>
               <p className="text-muted-foreground leading-relaxed">
-                {s?.aboutValues || "الجودة، الأمانة، خدمة العملاء، الابتكار المستمر لتقديم الأفضل دائماً."}
+                {(s?.aboutValues as any)?.[lang] || (lang === "ar" ? "الجودة، الأمانة، خدمة العملاء، الابتكار المستمر لتقديم الأفضل دائماً." : "Quality, integrity, customer service, continuous innovation to always provide the best.")}
               </p>
             </CardContent>
           </Card>

@@ -1,8 +1,8 @@
 import mongoose, { Schema, Document } from "mongoose";
 
 export interface IProduct extends Document {
-  name: string;
-  description: string;
+  name: { ar: string; en: string };
+  description: { ar: string; en: string };
   price: number;
   stock: number;
   category: "Clothing" | "Electronics" | "Beauty" | "Home";
@@ -14,8 +14,14 @@ export interface IProduct extends Document {
 
 const ProductSchema = new Schema<IProduct>(
   {
-    name: { type: String, required: true, trim: true },
-    description: { type: String, required: true },
+    name: {
+      ar: { type: String, required: true, trim: true },
+      en: { type: String, required: true, trim: true },
+    },
+    description: {
+      ar: { type: String, required: true },
+      en: { type: String, required: true },
+    },
     price: { type: Number, required: true, min: 0 },
     stock: { type: Number, required: true, min: 0, default: 0 },
     category: {
@@ -31,7 +37,7 @@ const ProductSchema = new Schema<IProduct>(
 
 ProductSchema.index({ category: 1 });
 ProductSchema.index({ price: 1 });
-ProductSchema.index({ name: "text", description: "text" });
+ProductSchema.index({ "name.ar": "text", "name.en": "text", "description.ar": "text", "description.en": "text" });
 
 const Product = mongoose.model<IProduct>("Product", ProductSchema);
 

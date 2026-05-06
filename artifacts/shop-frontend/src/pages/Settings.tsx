@@ -15,24 +15,32 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/contexts/LanguageContext";
 
+type LocalizedField = { ar: string; en: string };
+
 type SettingsForm = {
-  storeName: string;
-  aboutTitle: string;
-  aboutContent: string;
-  aboutMission: string;
-  aboutValues: string;
+  storeName: LocalizedField;
+  aboutTitle: LocalizedField;
+  aboutContent: LocalizedField;
+  aboutMission: LocalizedField;
+  aboutValues: LocalizedField;
   contactEmail: string;
   contactPhone: string;
-  contactAddress: string;
-  contactHours: string;
+  contactAddress: LocalizedField;
+  contactHours: LocalizedField;
   contactWhatsapp: string;
+  socialFacebook: string;
+  socialInstagram: string;
+  socialTwitter: string;
+  socialLinkedin: string;
+  socialGithub: string;
+  socialBehance: string;
 };
 
 export default function Settings() {
   const { user, isAdmin, isLoading: authLoading } = useAuth();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
-  const { T } = useLanguage();
+  const { T, lang } = useLanguage();
   const queryClient = useQueryClient();
 
   const { data, isLoading } = useGetSiteSettings({
@@ -41,16 +49,22 @@ export default function Settings() {
 
   const form = useForm<SettingsForm>({
     defaultValues: {
-      storeName: "",
-      aboutTitle: "",
-      aboutContent: "",
-      aboutMission: "",
-      aboutValues: "",
+      storeName: { ar: "", en: "" },
+      aboutTitle: { ar: "", en: "" },
+      aboutContent: { ar: "", en: "" },
+      aboutMission: { ar: "", en: "" },
+      aboutValues: { ar: "", en: "" },
       contactEmail: "",
       contactPhone: "",
-      contactAddress: "",
-      contactHours: "",
+      contactAddress: { ar: "", en: "" },
+      contactHours: { ar: "", en: "" },
       contactWhatsapp: "",
+      socialFacebook: "",
+      socialInstagram: "",
+      socialTwitter: "",
+      socialLinkedin: "",
+      socialGithub: "",
+      socialBehance: "",
     },
   });
 
@@ -58,16 +72,22 @@ export default function Settings() {
     if (data?.settings) {
       const s = data.settings;
       form.reset({
-        storeName: s.storeName ?? "",
-        aboutTitle: s.aboutTitle ?? "",
-        aboutContent: s.aboutContent ?? "",
-        aboutMission: s.aboutMission ?? "",
-        aboutValues: s.aboutValues ?? "",
+        storeName: s.storeName || { ar: "", en: "" },
+        aboutTitle: s.aboutTitle || { ar: "", en: "" },
+        aboutContent: s.aboutContent || { ar: "", en: "" },
+        aboutMission: s.aboutMission || { ar: "", en: "" },
+        aboutValues: s.aboutValues || { ar: "", en: "" },
         contactEmail: s.contactEmail ?? "",
         contactPhone: s.contactPhone ?? "",
-        contactAddress: s.contactAddress ?? "",
-        contactHours: s.contactHours ?? "",
+        contactAddress: s.contactAddress || { ar: "", en: "" },
+        contactHours: s.contactHours || { ar: "", en: "" },
         contactWhatsapp: s.contactWhatsapp ?? "",
+        socialFacebook: s.socialFacebook ?? "",
+        socialInstagram: s.socialInstagram ?? "",
+        socialTwitter: s.socialTwitter ?? "",
+        socialLinkedin: s.socialLinkedin ?? "",
+        socialGithub: s.socialGithub ?? "",
+        socialBehance: s.socialBehance ?? "",
       });
     }
   }, [data, form]);
@@ -118,75 +138,178 @@ export default function Settings() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
-          <SettingsIcon className="w-5 h-5 text-primary" />
+      {/* Premium Header */}
+      <div className="flex items-center gap-4 mb-10 p-6 bg-card border border-border rounded-3xl shadow-sm">
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-teal-600 flex items-center justify-center shadow-lg shadow-primary/20 flex-shrink-0">
+          <SettingsIcon className="w-7 h-7 text-white" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-foreground">{T.settings.title}</h1>
-          <p className="text-sm text-muted-foreground">{T.settings.subtitle}</p>
+          <h1 className="text-2xl font-black text-foreground tracking-tight uppercase">{T.settings.title}</h1>
+          <p className="text-sm text-muted-foreground font-medium mt-0.5">{T.settings.subtitle}</p>
         </div>
       </div>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
           {/* Store Info */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{T.settings.storeInfo}</CardTitle>
+          <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-teal-500 to-primary" />
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-black uppercase tracking-wide text-foreground">{T.settings.storeInfo}</CardTitle>
             </CardHeader>
-            <CardContent>
-              <FormField control={form.control} name="storeName" render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{T.settings.storeName}</FormLabel>
-                  <FormControl><Input {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="storeName.ar" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.storeName} (AR)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="storeName.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.storeName} (EN)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Social Links Section */}
+          <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-blue-500 to-purple-500" />
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-black uppercase tracking-wide text-foreground">{T.settings.socialSection}</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="socialFacebook" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.socialFacebook}</FormLabel>
+                    <FormControl><Input placeholder="https://facebook.com/..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="socialInstagram" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.socialInstagram}</FormLabel>
+                    <FormControl><Input placeholder="https://instagram.com/..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="socialTwitter" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.socialTwitter}</FormLabel>
+                    <FormControl><Input placeholder="https://twitter.com/..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="socialLinkedin" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.socialLinkedin}</FormLabel>
+                    <FormControl><Input placeholder="https://linkedin.com/in/..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="socialGithub" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.socialGithub}</FormLabel>
+                    <FormControl><Input placeholder="https://github.com/..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="socialBehance" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.socialBehance}</FormLabel>
+                    <FormControl><Input placeholder="https://behance.net/..." {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
             </CardContent>
           </Card>
 
           {/* About Section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{T.settings.aboutSection}</CardTitle>
+          <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-amber-500 to-orange-500" />
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-black uppercase tracking-wide text-foreground">{T.settings.aboutSection}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <FormField control={form.control} name="aboutTitle" render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{T.settings.aboutTitleLabel}</FormLabel>
-                  <FormControl><Input {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
-              <FormField control={form.control} name="aboutContent" render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{T.settings.aboutContent}</FormLabel>
-                  <FormControl><Textarea rows={3} {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
-              <FormField control={form.control} name="aboutMission" render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{T.settings.aboutMission}</FormLabel>
-                  <FormControl><Textarea rows={2} {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
-              <FormField control={form.control} name="aboutValues" render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{T.settings.aboutValues}</FormLabel>
-                  <FormControl><Input {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="aboutTitle.ar" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutTitleLabel} (AR)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="aboutTitle.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutTitleLabel} (EN)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="aboutContent.ar" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutContent} (AR)</FormLabel>
+                    <FormControl><Textarea rows={3} {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="aboutContent.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutContent} (EN)</FormLabel>
+                    <FormControl><Textarea rows={3} {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="aboutMission.ar" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutMission} (AR)</FormLabel>
+                    <FormControl><Textarea rows={2} {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="aboutMission.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutMission} (EN)</FormLabel>
+                    <FormControl><Textarea rows={2} {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="aboutValues.ar" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutValues} (AR)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="aboutValues.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.aboutValues} (EN)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
             </CardContent>
           </Card>
 
           {/* Contact Section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-base">{T.settings.contactSection}</CardTitle>
+          <Card className="border-border shadow-sm rounded-2xl overflow-hidden">
+            <div className="h-1 bg-gradient-to-r from-emerald-500 to-teal-500" />
+            <CardHeader className="pb-3">
+              <CardTitle className="text-base font-black uppercase tracking-wide text-foreground">{T.settings.contactSection}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -211,28 +334,54 @@ export default function Settings() {
                     <FormMessage />
                   </FormItem>
                 )} />
-                <FormField control={form.control} name="contactHours" render={({ field }) => (
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="contactAddress.ar" render={({ field }) => (
                   <FormItem>
-                    <FormLabel>{T.settings.contactHours}</FormLabel>
+                    <FormLabel>{T.settings.contactAddress} (AR)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="contactAddress.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.contactAddress} (EN)</FormLabel>
                     <FormControl><Input {...field} /></FormControl>
                     <FormMessage />
                   </FormItem>
                 )} />
               </div>
-              <FormField control={form.control} name="contactAddress" render={({ field }) => (
-                <FormItem>
-                  <FormLabel>{T.settings.contactAddress}</FormLabel>
-                  <FormControl><Input {...field} /></FormControl>
-                  <FormMessage />
-                </FormItem>
-              )} />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <FormField control={form.control} name="contactHours.ar" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.contactHours} (AR)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+                <FormField control={form.control} name="contactHours.en" render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>{T.settings.contactHours} (EN)</FormLabel>
+                    <FormControl><Input {...field} /></FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )} />
+              </div>
             </CardContent>
           </Card>
 
           <Separator />
 
-          <Button type="submit" className="w-full gap-2" disabled={updateSettings.isPending} size="lg">
-            {updateSettings.isPending ? T.settings.savingBtn : T.settings.saveBtn}
+          <Button
+            type="submit"
+            className="w-full h-14 rounded-2xl text-lg font-black bg-teal-600 hover:bg-teal-700 text-white shadow-xl shadow-teal-600/20 transition-all hover:scale-[1.01] active:scale-95 gap-3"
+            disabled={updateSettings.isPending}
+          >
+            {updateSettings.isPending ? (
+              <><div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> {T.settings.savingBtn}</>
+            ) : (
+              <><SettingsIcon className="w-5 h-5" /> {T.settings.saveBtn}</>
+            )}
           </Button>
         </form>
       </Form>

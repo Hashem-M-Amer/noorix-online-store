@@ -141,18 +141,29 @@ export interface LoginBody {
   password: string;
 }
 
+export interface LocalizedText {
+  ar: string;
+  en: string;
+}
+
 export interface SiteSettings {
   _id?: string;
-  storeName: string;
-  aboutTitle?: string;
-  aboutContent?: string;
-  aboutMission?: string;
-  aboutValues?: string;
+  storeName: LocalizedText;
+  aboutTitle?: LocalizedText;
+  aboutContent?: LocalizedText;
+  aboutMission?: LocalizedText;
+  aboutValues?: LocalizedText;
   contactEmail?: string;
   contactPhone?: string;
-  contactAddress?: string;
-  contactHours?: string;
+  contactAddress?: LocalizedText;
+  contactHours?: LocalizedText;
   contactWhatsapp?: string;
+  socialFacebook?: string;
+  socialInstagram?: string;
+  socialTwitter?: string;
+  socialLinkedin?: string;
+  socialGithub?: string;
+  socialBehance?: string;
 }
 
 export interface SiteSettingsResponse {
@@ -160,16 +171,22 @@ export interface SiteSettingsResponse {
 }
 
 export interface UpdateSiteSettingsBody {
-  storeName?: string;
-  aboutTitle?: string;
-  aboutContent?: string;
-  aboutMission?: string;
-  aboutValues?: string;
+  storeName?: LocalizedText;
+  aboutTitle?: LocalizedText;
+  aboutContent?: LocalizedText;
+  aboutMission?: LocalizedText;
+  aboutValues?: LocalizedText;
   contactEmail?: string;
   contactPhone?: string;
-  contactAddress?: string;
-  contactHours?: string;
+  contactAddress?: LocalizedText;
+  contactHours?: LocalizedText;
   contactWhatsapp?: string;
+  socialFacebook?: string;
+  socialInstagram?: string;
+  socialTwitter?: string;
+  socialLinkedin?: string;
+  socialGithub?: string;
+  socialBehance?: string;
 }
 
 export interface Rating {
@@ -203,6 +220,28 @@ export interface CreateRatingBody {
    */
   rating: number;
   comment?: string;
+}
+
+export interface UpdateProfileBody {
+  name?: string;
+  email?: string;
+  password?: string;
+}
+
+export type UpdateUserRoleBodyRole =
+  (typeof UpdateUserRoleBodyRole)[keyof typeof UpdateUserRoleBodyRole];
+
+export const UpdateUserRoleBodyRole = {
+  admin: "admin",
+  customer: "customer",
+} as const;
+
+export interface UpdateUserRoleBody {
+  role: UpdateUserRoleBodyRole;
+}
+
+export interface UserListResponse {
+  users: User[];
 }
 
 export type GetProductsParams = {

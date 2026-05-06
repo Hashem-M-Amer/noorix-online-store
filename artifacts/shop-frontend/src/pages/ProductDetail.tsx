@@ -77,7 +77,8 @@ export default function ProductDetail() {
   }
 
   const product = data.product;
-  const specs = product.specifications as Record<string, string> | undefined;
+  const rawSpecs = product.specifications as Record<string, any> | undefined;
+  const specs = (rawSpecs?.[lang] || rawSpecs) as Record<string, string> | undefined;
   const ratings = ratingsData?.ratings ?? [];
   const avgRating = ratingsData?.avgRating ?? 0;
   const totalRatings = ratingsData?.totalRatings ?? 0;
@@ -96,19 +97,19 @@ export default function ProductDetail() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         {/* Image */}
         <div>
-          <div className="aspect-square bg-muted rounded-2xl overflow-hidden ring-1 ring-border">
+          <div className="aspect-square bg-accent/20 rounded-[2.5rem] overflow-hidden ring-2 ring-border shadow-2xl">
             {product.images?.[0] ? (
-              <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover" />
+              <img src={product.images[0]} alt={(product.name as any)[lang]} className="w-full h-full object-cover hover:scale-105 transition-transform duration-700" />
             ) : (
               <div className="w-full h-full flex items-center justify-center">
-                <Package className="w-20 h-20 text-muted-foreground/20" />
+                <Package className="w-24 h-24 text-muted-foreground/10" />
               </div>
             )}
           </div>
           {product.images && product.images.length > 1 && (
-            <div className="flex gap-3 mt-3 flex-wrap">
+            <div className="flex gap-3 mt-4 flex-wrap">
               {product.images.slice(1).map((img, i) => (
-                <div key={i} className="w-16 h-16 rounded-xl overflow-hidden border border-border">
+                <div key={i} className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-border hover:border-primary/40 transition-colors cursor-pointer">
                   <img src={img} alt={`${i + 2}`} className="w-full h-full object-cover" />
                 </div>
               ))}
@@ -127,7 +128,7 @@ export default function ProductDetail() {
                 {product.stock === 0 ? T.detail.outOfStock : `${product.stock} ${T.detail.inStock}`}
               </Badge>
             </div>
-            <h1 className="text-3xl font-bold text-foreground mb-2">{product.name}</h1>
+            <h1 className="text-3xl font-bold text-foreground mb-2">{(product.name as any)[lang]}</h1>
 
             {/* Rating summary */}
             {!loadingRatings && totalRatings > 0 && (
@@ -139,30 +140,30 @@ export default function ProductDetail() {
             )}
           </div>
 
-          <p className="text-muted-foreground leading-relaxed">{product.description}</p>
+          <p className="text-muted-foreground leading-relaxed font-medium">{(product.description as any)[lang]}</p>
 
-          <div className="flex items-baseline gap-2">
-            <span className="text-4xl font-bold text-primary">{product.price}</span>
-            <span className="text-xl text-muted-foreground">{T.detail.currency}</span>
+          <div className="flex items-baseline gap-2 p-4 bg-primary/5 rounded-2xl border border-primary/10">
+            <span className="text-5xl font-black text-primary">{product.price}</span>
+            <span className="text-xl text-muted-foreground font-bold">{T.detail.currency}</span>
           </div>
 
           {/* Add to Cart */}
           <div className="flex gap-3">
             <Button
               size="lg"
-              className="flex-1 gap-2 h-12 text-base"
+              className="flex-1 gap-2 h-14 text-base rounded-2xl font-black shadow-lg shadow-primary/20 transition-all hover:scale-[1.02] active:scale-95"
               disabled={product.stock === 0 || isInCart(product._id)}
               onClick={() => {
                 addItem({
                   _id: product._id,
-                  name: product.name,
+                  name: (product.name as any)[lang],
                   price: product.price,
                   image: product.images?.[0],
                   stock: product.stock,
                 });
                 toast({
                   title: lang === "ar" ? "أُضيف للسلة ✓" : "Added to cart ✓",
-                  description: product.name,
+                  description: (product.name as any)[lang],
                 });
               }}
             >
@@ -180,16 +181,16 @@ export default function ProductDetail() {
           {specs && Object.keys(specs).length > 0 && (
             <div>
               <div className="flex items-center gap-2 mb-3">
-                <Layers className="w-4 h-4 text-muted-foreground" />
-                <h3 className="font-semibold text-foreground">{T.detail.specs}</h3>
+                <Layers className="w-4 h-4 text-primary" />
+                <h3 className="font-black text-foreground uppercase tracking-wide text-sm">{T.detail.specs}</h3>
               </div>
-              <div className="bg-muted/50 rounded-xl overflow-hidden border border-border">
+              <div className="bg-card rounded-2xl overflow-hidden border border-border shadow-sm">
                 <table className="w-full text-sm">
                   <tbody>
                     {Object.entries(specs).map(([key, val], i) => (
-                      <tr key={key} className={i % 2 === 0 ? "bg-background/50" : ""}>
-                        <td className="px-4 py-2.5 font-medium text-foreground border-b border-border w-1/3">{key}</td>
-                        <td className="px-4 py-2.5 text-muted-foreground border-b border-border">{String(val)}</td>
+                      <tr key={key} className={`border-b border-border last:border-0 ${i % 2 === 0 ? "bg-accent/20" : ""}`}>
+                        <td className="px-5 py-3 font-black text-foreground w-1/3 text-[11px] uppercase tracking-widest">{key}</td>
+                        <td className="px-5 py-3 text-muted-foreground font-medium">{String(val)}</td>
                       </tr>
                     ))}
                   </tbody>

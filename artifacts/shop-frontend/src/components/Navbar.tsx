@@ -20,7 +20,7 @@ export default function Navbar() {
   const { count } = useCart();
 
   const { data: settingsData } = useGetSiteSettings();
-  const storeName = settingsData?.settings?.storeName ?? "متجرنا";
+  const storeName = (settingsData?.settings?.storeName as any)?.[lang] ?? "متجرنا";
 
   const handleLogout = () => {
     logout();

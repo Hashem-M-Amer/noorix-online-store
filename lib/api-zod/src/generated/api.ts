@@ -224,21 +224,123 @@ export const CreateRatingBody = zod.object({
 });
 
 /**
+ * @summary Update current user profile
+ */
+export const UpdateProfileBody = zod.object({
+  name: zod.string().optional(),
+  email: zod.string().optional(),
+  password: zod.string().optional(),
+});
+
+export const UpdateProfileResponse = zod.object({
+  user: zod.object({
+    _id: zod.string(),
+    name: zod.string(),
+    email: zod.string(),
+    role: zod.enum(["admin", "customer"]),
+  }),
+});
+
+/**
+ * @summary Get all users (Admin only)
+ */
+export const GetAllUsersResponse = zod.object({
+  users: zod.array(
+    zod.object({
+      _id: zod.string(),
+      name: zod.string(),
+      email: zod.string(),
+      role: zod.enum(["admin", "customer"]),
+    }),
+  ),
+});
+
+/**
+ * @summary Update a user's role (Admin only)
+ */
+export const UpdateUserRoleParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const UpdateUserRoleBody = zod.object({
+  role: zod.enum(["admin", "customer"]),
+});
+
+export const UpdateUserRoleResponse = zod.object({
+  user: zod.object({
+    _id: zod.string(),
+    name: zod.string(),
+    email: zod.string(),
+    role: zod.enum(["admin", "customer"]),
+  }),
+});
+
+/**
+ * @summary Delete a user (Admin only)
+ */
+export const DeleteUserParams = zod.object({
+  id: zod.coerce.string(),
+});
+
+export const DeleteUserResponse = zod.object({
+  message: zod.string(),
+});
+
+/**
  * @summary Get site settings
  */
 export const GetSiteSettingsResponse = zod.object({
   settings: zod.object({
     _id: zod.string().optional(),
-    storeName: zod.string(),
-    aboutTitle: zod.string().optional(),
-    aboutContent: zod.string().optional(),
-    aboutMission: zod.string().optional(),
-    aboutValues: zod.string().optional(),
+    storeName: zod.object({
+      ar: zod.string(),
+      en: zod.string(),
+    }),
+    aboutTitle: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    aboutContent: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    aboutMission: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    aboutValues: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
     contactEmail: zod.string().optional(),
     contactPhone: zod.string().optional(),
-    contactAddress: zod.string().optional(),
-    contactHours: zod.string().optional(),
+    contactAddress: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    contactHours: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
     contactWhatsapp: zod.string().optional(),
+    socialFacebook: zod.string().optional(),
+    socialInstagram: zod.string().optional(),
+    socialTwitter: zod.string().optional(),
+    socialLinkedin: zod.string().optional(),
+    socialGithub: zod.string().optional(),
+    socialBehance: zod.string().optional(),
   }),
 });
 
@@ -246,30 +348,110 @@ export const GetSiteSettingsResponse = zod.object({
  * @summary Update site settings (Admin only)
  */
 export const UpdateSiteSettingsBody = zod.object({
-  storeName: zod.string().optional(),
-  aboutTitle: zod.string().optional(),
-  aboutContent: zod.string().optional(),
-  aboutMission: zod.string().optional(),
-  aboutValues: zod.string().optional(),
+  storeName: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
+  aboutTitle: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
+  aboutContent: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
+  aboutMission: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
+  aboutValues: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
   contactEmail: zod.string().optional(),
   contactPhone: zod.string().optional(),
-  contactAddress: zod.string().optional(),
-  contactHours: zod.string().optional(),
+  contactAddress: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
+  contactHours: zod
+    .object({
+      ar: zod.string(),
+      en: zod.string(),
+    })
+    .optional(),
   contactWhatsapp: zod.string().optional(),
+  socialFacebook: zod.string().optional(),
+  socialInstagram: zod.string().optional(),
+  socialTwitter: zod.string().optional(),
+  socialLinkedin: zod.string().optional(),
+  socialGithub: zod.string().optional(),
+  socialBehance: zod.string().optional(),
 });
 
 export const UpdateSiteSettingsResponse = zod.object({
   settings: zod.object({
     _id: zod.string().optional(),
-    storeName: zod.string(),
-    aboutTitle: zod.string().optional(),
-    aboutContent: zod.string().optional(),
-    aboutMission: zod.string().optional(),
-    aboutValues: zod.string().optional(),
+    storeName: zod.object({
+      ar: zod.string(),
+      en: zod.string(),
+    }),
+    aboutTitle: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    aboutContent: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    aboutMission: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    aboutValues: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
     contactEmail: zod.string().optional(),
     contactPhone: zod.string().optional(),
-    contactAddress: zod.string().optional(),
-    contactHours: zod.string().optional(),
+    contactAddress: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
+    contactHours: zod
+      .object({
+        ar: zod.string(),
+        en: zod.string(),
+      })
+      .optional(),
     contactWhatsapp: zod.string().optional(),
+    socialFacebook: zod.string().optional(),
+    socialInstagram: zod.string().optional(),
+    socialTwitter: zod.string().optional(),
+    socialLinkedin: zod.string().optional(),
+    socialGithub: zod.string().optional(),
+    socialBehance: zod.string().optional(),
   }),
 });
