@@ -10,12 +10,12 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { useGetSiteSettings } from "@workspace/api-client-react";
 
 export default function Navbar() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const { user, isAdmin, logout } = useAuth();
   const [, setLocation] = useLocation();
   const [location] = useLocation();
   const { T, lang, setLang } = useLanguage();
   const { theme, toggleTheme } = useTheme();
-  const [mobileOpen, setMobileOpen] = useState(false);
 
   const { data: settingsData } = useGetSiteSettings();
   const storeName = settingsData?.settings?.storeName ?? "متجرنا";

@@ -172,6 +172,39 @@ export interface UpdateSiteSettingsBody {
   contactWhatsapp?: string;
 }
 
+export interface Rating {
+  _id: string;
+  productId: string;
+  userId: string;
+  userName: string;
+  /**
+   * @minimum 1
+   * @maximum 5
+   */
+  rating: number;
+  comment?: string;
+  createdAt?: string;
+}
+
+export interface RatingResponse {
+  rating: Rating;
+}
+
+export interface RatingsResponse {
+  ratings: Rating[];
+  avgRating: number;
+  totalRatings: number;
+}
+
+export interface CreateRatingBody {
+  /**
+   * @minimum 1
+   * @maximum 5
+   */
+  rating: number;
+  comment?: string;
+}
+
 export type GetProductsParams = {
   category?: GetProductsCategory;
   minPrice?: number;

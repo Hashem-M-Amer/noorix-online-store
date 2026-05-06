@@ -20,6 +20,7 @@ import type {
   AuthResponse,
   CategoryCounts,
   CreateProductBody,
+  CreateRatingBody,
   DeleteResponse,
   GetProductsParams,
   HealthStatus,
@@ -27,6 +28,8 @@ import type {
   ProductListResponse,
   ProductResponse,
   ProductStats,
+  RatingResponse,
+  RatingsResponse,
   RegisterBody,
   SiteSettingsResponse,
   UpdateProductBody,
@@ -940,6 +943,182 @@ export function useGetMe<
 
   return { ...query, queryKey: queryOptions.queryKey };
 }
+
+/**
+ * @summary Get ratings for a product
+ */
+export const getGetProductRatingsUrl = (productId: string) => {
+  return `/api/ratings/${productId}`;
+};
+
+export const getProductRatings = async (
+  productId: string,
+  options?: RequestInit,
+): Promise<RatingsResponse> => {
+  return customFetch<RatingsResponse>(getGetProductRatingsUrl(productId), {
+    ...options,
+    method: "GET",
+  });
+};
+
+export const getGetProductRatingsQueryKey = (productId: string) => {
+  return [`/api/ratings/${productId}`] as const;
+};
+
+export const getGetProductRatingsQueryOptions = <
+  TData = Awaited<ReturnType<typeof getProductRatings>>,
+  TError = ErrorType<unknown>,
+>(
+  productId: string,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getProductRatings>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {};
+
+  const queryKey =
+    queryOptions?.queryKey ?? getGetProductRatingsQueryKey(productId);
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof getProductRatings>>
+  > = ({ signal }) =>
+    getProductRatings(productId, { signal, ...requestOptions });
+
+  return {
+    queryKey,
+    queryFn,
+    enabled: !!productId,
+    ...queryOptions,
+  } as UseQueryOptions<
+    Awaited<ReturnType<typeof getProductRatings>>,
+    TError,
+    TData
+  > & { queryKey: QueryKey };
+};
+
+export type GetProductRatingsQueryResult = NonNullable<
+  Awaited<ReturnType<typeof getProductRatings>>
+>;
+export type GetProductRatingsQueryError = ErrorType<unknown>;
+
+/**
+ * @summary Get ratings for a product
+ */
+
+export function useGetProductRatings<
+  TData = Awaited<ReturnType<typeof getProductRatings>>,
+  TError = ErrorType<unknown>,
+>(
+  productId: string,
+  options?: {
+    query?: UseQueryOptions<
+      Awaited<ReturnType<typeof getProductRatings>>,
+      TError,
+      TData
+    >;
+    request?: SecondParameter<typeof customFetch>;
+  },
+): UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+  const queryOptions = getGetProductRatingsQueryOptions(productId, options);
+
+  const query = useQuery(queryOptions) as UseQueryResult<TData, TError> & {
+    queryKey: QueryKey;
+  };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+/**
+ * @summary Create or update a rating for a product
+ */
+export const getCreateRatingUrl = (productId: string) => {
+  return `/api/ratings/${productId}`;
+};
+
+export const createRating = async (
+  productId: string,
+  createRatingBody: CreateRatingBody,
+  options?: RequestInit,
+): Promise<RatingResponse> => {
+  return customFetch<RatingResponse>(getCreateRatingUrl(productId), {
+    ...options,
+    method: "POST",
+    headers: { "Content-Type": "application/json", ...options?.headers },
+    body: JSON.stringify(createRatingBody),
+  });
+};
+
+export const getCreateRatingMutationOptions = <
+  TError = ErrorType<void>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createRating>>,
+    TError,
+    { productId: string; data: BodyType<CreateRatingBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationOptions<
+  Awaited<ReturnType<typeof createRating>>,
+  TError,
+  { productId: string; data: BodyType<CreateRatingBody> },
+  TContext
+> => {
+  const mutationKey = ["createRating"];
+  const { mutation: mutationOptions, request: requestOptions } = options
+    ? options.mutation &&
+      "mutationKey" in options.mutation &&
+      options.mutation.mutationKey
+      ? options
+      : { ...options, mutation: { ...options.mutation, mutationKey } }
+    : { mutation: { mutationKey }, request: undefined };
+
+  const mutationFn: MutationFunction<
+    Awaited<ReturnType<typeof createRating>>,
+    { productId: string; data: BodyType<CreateRatingBody> }
+  > = (props) => {
+    const { productId, data } = props ?? {};
+
+    return createRating(productId, data, requestOptions);
+  };
+
+  return { mutationFn, ...mutationOptions };
+};
+
+export type CreateRatingMutationResult = NonNullable<
+  Awaited<ReturnType<typeof createRating>>
+>;
+export type CreateRatingMutationBody = BodyType<CreateRatingBody>;
+export type CreateRatingMutationError = ErrorType<void>;
+
+/**
+ * @summary Create or update a rating for a product
+ */
+export const useCreateRating = <
+  TError = ErrorType<void>,
+  TContext = unknown,
+>(options?: {
+  mutation?: UseMutationOptions<
+    Awaited<ReturnType<typeof createRating>>,
+    TError,
+    { productId: string; data: BodyType<CreateRatingBody> },
+    TContext
+  >;
+  request?: SecondParameter<typeof customFetch>;
+}): UseMutationResult<
+  Awaited<ReturnType<typeof createRating>>,
+  TError,
+  { productId: string; data: BodyType<CreateRatingBody> },
+  TContext
+> => {
+  return useMutation(getCreateRatingMutationOptions(options));
+};
 
 /**
  * @summary Get site settings

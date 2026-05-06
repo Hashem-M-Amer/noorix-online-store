@@ -182,6 +182,48 @@ export const GetMeResponse = zod.object({
 });
 
 /**
+ * @summary Get ratings for a product
+ */
+export const GetProductRatingsParams = zod.object({
+  productId: zod.coerce.string(),
+});
+
+export const getProductRatingsResponseRatingsItemRatingMax = 5;
+
+export const GetProductRatingsResponse = zod.object({
+  ratings: zod.array(
+    zod.object({
+      _id: zod.string(),
+      productId: zod.string(),
+      userId: zod.string(),
+      userName: zod.string(),
+      rating: zod
+        .number()
+        .min(1)
+        .max(getProductRatingsResponseRatingsItemRatingMax),
+      comment: zod.string().optional(),
+      createdAt: zod.coerce.date().optional(),
+    }),
+  ),
+  avgRating: zod.number(),
+  totalRatings: zod.number(),
+});
+
+/**
+ * @summary Create or update a rating for a product
+ */
+export const CreateRatingParams = zod.object({
+  productId: zod.coerce.string(),
+});
+
+export const createRatingBodyRatingMax = 5;
+
+export const CreateRatingBody = zod.object({
+  rating: zod.number().min(1).max(createRatingBodyRatingMax),
+  comment: zod.string().optional(),
+});
+
+/**
  * @summary Get site settings
  */
 export const GetSiteSettingsResponse = zod.object({
