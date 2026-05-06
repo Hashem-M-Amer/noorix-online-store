@@ -251,7 +251,7 @@ export default function ProductDetail() {
                   <div className="flex items-start justify-between mb-2">
                     <div className="flex items-center gap-2">
                       <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-sm font-bold text-primary">
-                        {r.userName[0]?.toUpperCase()}
+                        {r.userName?.[0]?.toUpperCase() ?? "؟"}
                       </div>
                       <div>
                         <p className="font-medium text-foreground text-sm">{r.userName}</p>
